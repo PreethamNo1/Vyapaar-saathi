@@ -9,181 +9,55 @@
   <meta name="theme-color" content="#2c3e50" />
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
     .page { display: none; min-height: 100vh; }
     .page.active { display: block; }
 
-    /* Auth Pages Styles */
+    /* Auth */
     .auth-container {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
     }
-
     .auth-card {
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-      padding: 40px;
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
+      background: white; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      padding: 40px; width: 100%; max-width: 400px; text-align: center;
     }
-
     .auth-logo { margin-bottom: 30px; }
-    .auth-logo i {
-      font-size: 3rem;
-      color: #667eea;
-      margin-bottom: 15px;
-    }
-    .auth-logo h1 {
-      color: #2c3e50;
-      font-size: 1.8rem;
-      margin-bottom: 5px;
-    }
+    .auth-logo i { font-size: 3rem; color: #667eea; margin-bottom: 15px; }
+    .auth-logo h1 { color: #2c3e50; font-size: 1.8rem; margin-bottom: 5px; }
     .auth-logo p { color: #7f8c8d; font-size: 0.9rem; }
-
+    .auth-tabs { display: flex; margin-bottom: 25px; border-radius: 10px; overflow: hidden; background: #f8f9fa; }
+    .auth-tab { flex: 1; padding: 15px; border: none; background: transparent; cursor: pointer; font-weight: 500; transition: all 0.3s; }
+    .auth-tab.active { background: #667eea; color: white; }
     .auth-form { margin-bottom: 25px; }
-
-    .form-group {
-      margin-bottom: 20px;
-      text-align: left;
-      position: relative;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      color: #2c3e50;
-      font-weight: 500;
-    }
-
+    .form-group { margin-bottom: 20px; text-align: left; position: relative; }
+    .form-group label { display: block; margin-bottom: 8px; color: #2c3e50; font-weight: 500; }
     .form-control {
-      width: 100%;
-      padding: 15px;
-      border: 2px solid #e9ecef;
-      border-radius: 10px;
-      font-size: 1rem;
+      width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 1rem;
       transition: border 0.3s;
     }
-
     .form-control:focus { border-color: #667eea; outline: none; }
-
-    .password-toggle {
-      position: absolute;
-      right: 15px;
-      top: 45px;
-      cursor: pointer;
-      color: #7f8c8d;
-    }
-
+    .password-toggle { position: absolute; right: 15px; top: 45px; cursor: pointer; color: #7f8c8d; }
     .auth-btn {
-      width: 100%;
-      padding: 15px;
-      background: #667eea;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.3s;
-      margin-bottom: 15px;
+      width: 100%; padding: 15px; background: #667eea; color: white; border: none; border-radius: 10px;
+      font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; margin-bottom: 15px;
     }
-
     .auth-btn:hover { background: #5a6fd8; }
     .auth-btn:disabled { background: #cccccc; cursor: not-allowed; }
-
-    .switch-auth {
-      color: #7f8c8d;
-      font-size: 0.9rem;
-      margin-top: 20px;
-    }
-
-    .switch-auth a {
-      color: #667eea;
-      text-decoration: none;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
+    .switch-auth { color: #7f8c8d; font-size: 0.9rem; margin-top: 20px; }
+    .switch-auth a { color: #667eea; text-decoration: none; font-weight: 500; cursor: pointer; }
     .switch-auth a:hover { text-decoration: underline; }
-
     .error-message {
-      color: #e74c3c;
-      margin-top: 15px;
-      padding: 10px;
-      background: #fdf2f2;
-      border-radius: 5px;
-      display: none;
+      color: #e74c3c; margin-top: 15px; padding: 10px; background: #fdf2f2; border-radius: 5px; display: none;
     }
-
     .success-message {
-      color: #27ae60;
-      margin-top: 15px;
-      padding: 10px;
-      background: #f2fdf2;
-      border-radius: 5px;
-      display: none;
+      color: #27ae60; margin-top: 15px; padding: 10px; background: #f2fdf2; border-radius: 5px; display: none;
     }
-
-    .auth-tabs {
-      display: flex;
-      margin-bottom: 25px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f8f9fa;
-    }
-
-    .auth-tab {
-      flex: 1;
-      padding: 15px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.3s;
-    }
-
-    .auth-tab.active {
-      background: #667eea;
-      color: white;
-    }
-
-    .otp-container { display: none; margin-top: 15px; }
-    .otp-inputs { display: flex; gap: 10px; margin-bottom: 15px; }
-    .otp-input {
-      width: 50px;
-      height: 50px;
-      text-align: center;
-      font-size: 1.2rem;
-      border: 2px solid #e9ecef;
-      border-radius: 8px;
-      transition: border 0.3s;
-    }
-    .otp-input:focus { border-color: #667eea; outline: none; }
-
-    .resend-otp { color: #667eea; cursor: pointer; font-size: 0.9rem; margin-top: 10px; }
-    .resend-otp:hover { text-decoration: underline; }
-
     .forgot-password { text-align: center; margin-top: 15px; }
-    .forgot-password a {
-      color: #667eea;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
+    .forgot-password a { color: #667eea; text-decoration: none; font-size: 0.9rem; }
     .forgot-password a:hover { text-decoration: underline; }
 
-    /* Main App Styles */
+    /* App Theme Vars */
     :root {
       --bg-primary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
       --bg-secondary: white;
@@ -193,10 +67,9 @@
       --text-secondary: #7f8c8d;
       --text-light: white;
       --border-color: #e9ecef;
-      --shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      --shadow: 0 15px 30px rgba(0,0,0,0.1);
       --card-bg: #f8f9fa;
     }
-
     .dark-mode {
       --bg-primary: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
       --bg-secondary: #1a1a1a;
@@ -206,325 +79,196 @@
       --text-secondary: #bdc3c7;
       --text-light: #ecf0f1;
       --border-color: #34495e;
-      --shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      --shadow: 0 15px 30px rgba(0,0,0,0.3);
       --card-bg: #2c3e50;
     }
-
     .app-body { background: var(--bg-primary); min-height: 100vh; transition: all 0.3s ease; }
 
     .top-nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: var(--bg-header);
-      color: var(--text-light);
-      padding: 15px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: fixed; top: 0; left: 0; right: 0;
+      background: var(--bg-header); color: var(--text-light);
+      padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
-
     .nav-left { display: flex; align-items: center; gap: 15px; }
-
     .back-btn, .hamburger-btn {
-      background: none;
-      border: none;
-      color: var(--text-light);
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 5px;
-      border-radius: 5px;
-      transition: background 0.3s;
+      background: none; border: none; color: var(--text-light);
+      font-size: 1.5rem; cursor: pointer; padding: 5px; border-radius: 5px; transition: background 0.3s;
     }
-    .back-btn:hover, .hamburger-btn:hover { background: rgba(255, 255, 255, 0.1); }
-
+    .back-btn:hover, .hamburger-btn:hover { background: rgba(255,255,255,0.1); }
     .nav-title { font-size: 1.2rem; font-weight: 600; }
-
     .theme-toggle {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: var(--text-light);
-      padding: 8px 12px;
-      border-radius: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      background: rgba(255,255,255,0.1); border: none; color: var(--text-light);
+      padding: 8px 12px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 8px;
       transition: background 0.3s;
     }
-    .theme-toggle:hover { background: rgba(255, 255, 255, 0.2); }
+    .theme-toggle:hover { background: rgba(255,255,255,0.2); }
 
     .sidebar {
-      position: fixed;
-      top: 0;
-      left: -300px;
-      width: 280px;
-      height: 100vh;
-      background: var(--bg-secondary);
-      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-      transition: left 0.3s ease;
-      z-index: 999;
-      padding: 70px 20px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
+      position: fixed; top: 0; left: -300px; width: 280px; height: 100vh;
+      background: var(--bg-secondary); box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      transition: left 0.3s ease; z-index: 999;
+      padding: 70px 20px 20px; overflow-y: auto; display: flex; flex-direction: column;
     }
     .sidebar.active { left: 0; }
-
     .sidebar-menu { list-style: none; flex: 1; }
     .sidebar-item { margin-bottom: 10px; }
-
     .sidebar-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 15px;
-      color: var(--text-primary);
-      text-decoration: none;
-      border-radius: 10px;
-      transition: all 0.3s;
-      font-weight: 500;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 12px; padding: 15px;
+      color: var(--text-primary); text-decoration: none; border-radius: 10px;
+      transition: all 0.3s; font-weight: 500; cursor: pointer;
     }
-
     .sidebar-link:hover { background: var(--card-bg); transform: translateX(5px); }
     .sidebar-link.active { background: var(--bg-header); color: var(--text-light); }
 
-    .sidebar-footer {
-      margin-top: auto;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-    }
-
+    .sidebar-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color); }
     .sidebar-logout {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 15px;
-      text-decoration: none;
-      border-radius: 10px;
-      transition: all 0.3s;
-      font-weight: 500;
-      cursor: pointer;
-      background: rgba(231, 76, 60, 0.1);
-      color: #e74c3c;
-      border: none;
-      width: 100%;
-      text-align: left;
+      display: flex; align-items: center; gap: 12px; padding: 15px;
+      border-radius: 10px; transition: all 0.3s; font-weight: 500; cursor: pointer;
+      background: rgba(231,76,60,0.1); color: #e74c3c; border: none; width: 100%; text-align: left;
     }
-    .sidebar-logout:hover { background: rgba(231, 76, 60, 0.2); transform: translateX(5px); }
+    .sidebar-logout:hover { background: rgba(231,76,60,0.2); transform: translateX(5px); }
 
     .sidebar-overlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      z-index: 998;
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5); display: none; z-index: 998;
     }
     .sidebar-overlay.active { display: block; }
 
-    .container {
-      max-width: 1200px;
-      margin: 70px auto 20px;
-      padding: 20px;
-    }
-
+    .container { max-width: 1200px; margin: 70px auto 20px; padding: 20px; }
     .card {
-      background: var(--bg-secondary);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: all 0.3s ease;
-      margin-bottom: 20px;
+      background: var(--bg-secondary); border-radius: 20px; box-shadow: var(--shadow);
+      overflow: hidden; transition: all 0.3s ease; margin-bottom: 20px;
     }
-
-    .header {
-      background: var(--bg-header);
-      color: var(--text-light);
-      padding: 25px;
-      text-align: center;
-      position: relative;
-    }
-
+    .header { background: var(--bg-header); color: var(--text-light); padding: 25px; text-align: center; }
     .header h1 { font-size: 1.8rem; margin-bottom: 5px; }
     .header p { opacity: 0.8; font-size: 0.9rem; }
 
     .current-date {
-      background: var(--bg-current-date);
-      color: var(--text-light);
-      padding: 10px;
-      text-align: center;
-      font-size: 1.1rem;
-      font-weight: 500;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: var(--bg-current-date); color: var(--text-light);
+      padding: 10px; text-align: center; font-size: 1.1rem; font-weight: 500;
+      display: flex; justify-content: space-between; align-items: center;
     }
-
     .date-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none;
-      color: var(--text-light);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.3s;
+      background: rgba(255,255,255,0.2); border: none; color: var(--text-light);
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.3s;
     }
-    .date-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .date-btn:hover { background: rgba(255,255,255,0.3); }
 
     .quick-input { padding: 25px; background: var(--card-bg); }
     .input-group { display: flex; gap: 10px; margin-bottom: 15px; }
-
     .amount-input {
-      flex: 1;
-      padding: 15px;
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      font-size: 1.2rem;
-      text-align: center;
-      transition: border 0.3s;
-      background: var(--bg-secondary);
-      color: var(--text-primary);
+      flex: 1; padding: 15px; border: 2px solid var(--border-color); border-radius: 10px;
+      font-size: 1.2rem; text-align: center; transition: border 0.3s;
+      background: var(--bg-secondary); color: var(--text-primary);
     }
     .amount-input:focus { border-color: #4facfe; outline: none; }
 
     .payment-buttons { display: flex; gap: 10px; }
-
     .payment-btn {
-      flex: 1;
-      padding: 15px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
+      flex: 1; padding: 15px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;
     }
-
     .cash-btn { background: #28a745; color: white; }
-    .cash-btn.active { background: #218838; box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.3); }
-
+    .cash-btn.active { background: #218838; box-shadow: 0 0 0 3px rgba(40,167,69,0.3); }
     .digital-btn { background: #17a2b8; color: white; }
-    .digital-btn.active { background: #138496; box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.3); }
-
+    .digital-btn.active { background: #138496; box-shadow: 0 0 0 3px rgba(23,162,184,0.3); }
     .tick-animation {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      font-size: 2rem;
-      opacity: 0;
-      transition: all 0.5s ease;
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0); font-size: 2rem; opacity: 0; transition: all 0.5s ease;
     }
     .tick-animation.active { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 
     .summary { padding: 25px; }
-    .summary h2 {
-      margin-bottom: 20px;
-      color: var(--text-primary);
-      text-align: center;
-      font-size: 1.4rem;
-    }
-
+    .summary h2 { margin-bottom: 20px; color: var(--text-primary); text-align: center; font-size: 1.4rem; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-
     .stat-card {
-      background: var(--bg-secondary);
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-      border: 1px solid var(--border-color);
+      background: var(--bg-secondary); border-radius: 10px; padding: 20px; text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 1px solid var(--border-color);
     }
-
     .stat-value { font-size: 1.8rem; font-weight: 700; margin: 10px 0; }
     .cash-stat .stat-value { color: #28a745; }
     .digital-stat .stat-value { color: #17a2b8; }
     .total-stat .stat-value { color: #e74c3c; }
     .items-stat .stat-value { color: #f39c12; }
-
     .stat-label { color: var(--text-secondary); font-size: 0.9rem; }
     .total-stat, .items-stat { grid-column: span 2; }
 
-    .recent-sales { padding: 25px; }
-    .recent-sales h2 { margin-bottom: 15px; color: var(--text-primary); font-size: 1.4rem; }
+    .recent-sales-dashboard { padding: 25px; background: var(--card-bg); border-radius: 15px; margin: 20px 0; }
+    .recent-sales-dashboard h3 { margin-bottom: 15px; color: var(--text-primary); display: flex; gap: 10px; font-size: 1.2rem; align-items: center; }
 
-    .sales-list {
-      max-height: 400px;
-      overflow-y: auto;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
+    .sales-list, .dashboard-sales-list {
+      max-height: 420px; overflow-y: auto;
+      border: 1px solid var(--border-color); border-radius: 10px;
     }
 
     .sale-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 15px;
-      border-bottom: 1px solid var(--border-color);
-      align-items: center;
+      display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid var(--border-color);
       gap: 10px;
     }
     .sale-item:last-child { border-bottom: none; }
 
-    .sale-amount { font-weight: 600; color: var(--text-primary); }
-    .sale-method.cash { color: #28a745; }
-    .sale-method.digital { color: #17a2b8; }
+    .sale-amount { font-weight: 700; color: var(--text-primary); }
+    .sale-method.cash { color: #28a745; font-weight: 600; }
+    .sale-method.digital { color: #17a2b8; font-weight: 600; }
     .sale-time { color: var(--text-secondary); font-size: 0.8rem; }
+
+    .sale-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: none;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edit-btn { background: rgba(52, 152, 219, 0.15); color: #3498db; }
+    .edit-btn:hover { background: rgba(52, 152, 219, 0.25); }
+
+    .delete-btn { background: rgba(231, 76, 60, 0.15); color: #e74c3c; }
+    .delete-btn:hover { background: rgba(231, 76, 60, 0.25); }
 
     .empty-state { text-align: center; padding: 30px; color: var(--text-secondary); }
     .empty-state i { font-size: 2rem; margin-bottom: 10px; opacity: 0.5; }
 
+    .view-all-link {
+      text-align: center; margin-top: 15px; padding: 15px;
+      background: var(--bg-secondary); border-radius: 10px; border: 1px solid var(--border-color);
+      cursor: pointer; transition: all 0.3s; font-weight: 800; color: var(--text-primary);
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+    }
+    .view-all-link:hover { background: var(--bg-header); color: var(--text-light); transform: translateY(-2px); }
+
     .history-section { padding: 25px; }
     .history-section h2 { margin-bottom: 20px; color: var(--text-primary); font-size: 1.4rem; }
-
     .history-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
     .history-tab {
-      flex: 1;
-      padding: 12px;
-      background: var(--card-bg);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.3s;
-      color: var(--text-primary);
+      flex: 1; padding: 12px; background: var(--card-bg); border: none; border-radius: 8px;
+      cursor: pointer; font-weight: 600; transition: all 0.3s; color: var(--text-primary);
     }
     .history-tab.active { background: var(--bg-header); color: var(--text-light); }
-
     .history-content { display: none; }
     .history-content.active { display: block; }
-
-    .history-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      margin-bottom: 20px;
-    }
-
-    .history-list {
-      max-height: 500px;
-      overflow-y: auto;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-    }
-
+    .history-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+    .history-list { max-height: 500px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 10px; }
     .history-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 15px;
-      border-bottom: 1px solid var(--border-color);
+      display: flex; justify-content: space-between; padding: 15px; border-bottom: 1px solid var(--border-color);
       color: var(--text-primary);
     }
-
     .history-item:last-child { border-bottom: none; }
 
     .export-section { padding: 25px; text-align: center; }
@@ -535,12 +279,13 @@
       border: none;
       border-radius: 10px;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.3s;
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      margin: 6px;
     }
     .export-btn:hover { background: #c0392b; }
 
@@ -570,102 +315,75 @@
 
     .language-flag { width: 20px; height: 15px; border-radius: 2px; object-fit: cover; }
 
-    .recent-sales-dashboard {
-      padding: 25px;
-      background: var(--card-bg);
-      border-radius: 15px;
-      margin: 20px 0;
+    .notification {
+      position: fixed; top: 20px; right: 20px;
+      background: var(--bg-header); color: var(--text-light);
+      padding: 12px 20px; border-radius: 8px; z-index: 10000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-weight: 600; max-width: 300px;
     }
 
-    .recent-sales-dashboard h3 {
-      margin-bottom: 15px;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.2rem;
+    /* Profit tracker real input UI */
+    .profit-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 18px;
     }
-
-    .dashboard-sales-list {
-      max-height: 300px;
-      overflow-y: auto;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-    }
-
-    .view-all-link {
-      text-align: center;
-      margin-top: 15px;
-      padding: 15px;
+    .profit-input-card {
       background: var(--bg-secondary);
-      border-radius: 10px;
       border: 1px solid var(--border-color);
-      cursor: pointer;
-      transition: all 0.3s;
-      font-weight: bold;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: left;
+    }
+    .profit-input-card label {
+      display: block;
+      font-weight: 700;
       color: var(--text-primary);
-      display: flex;
+      margin-bottom: 8px;
+    }
+    .profit-input-card input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+    .profit-input-card input:focus { border-color: #4facfe; }
+
+    .save-profit-config {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      font-weight: 800;
+      background: #2c3e50;
+      color: white;
+      display: inline-flex;
       justify-content: center;
       align-items: center;
       gap: 8px;
+      transition: 0.25s;
+      margin-bottom: 20px;
     }
-
-    .view-all-link:hover {
-      background: var(--bg-header);
-      color: var(--text-light);
-      transform: translateY(-2px);
-    }
-
-    .notification {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: var(--bg-header);
-      color: var(--text-light);
-      padding: 12px 20px;
-      border-radius: 8px;
-      z-index: 10000;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      font-weight: 500;
-      max-width: 300px;
-    }
-
-    /* ✅ NEW: Actions for Edit/Delete */
-    .sale-actions{
-      display:flex;
-      gap:10px;
-      align-items:center;
-    }
-
-    .action-btn{
-      border:none;
-      padding:8px 10px;
-      border-radius:8px;
-      cursor:pointer;
-      font-weight:600;
-      font-size:0.9rem;
-    }
-
-    .edit-btn{
-      background:#f39c12;
-      color:white;
-    }
-
-    .delete-btn{
-      background:#e74c3c;
-      color:white;
-    }
+    .save-profit-config:hover { opacity: 0.92; transform: translateY(-1px); }
 
     @media (max-width: 768px) {
       .container { margin-top: 80px; padding: 15px; }
       .stats { grid-template-columns: 1fr; }
       .total-stat, .items-stat { grid-column: span 1; }
+      .profit-inputs { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 500px) {
       .auth-card { padding: 30px 20px; }
       .card { border-radius: 15px; }
-      .header, .quick-input, .summary, .recent-sales, .history-section, .export-section { padding: 20px; }
+      .header, .quick-input, .summary, .recent-sales-dashboard, .history-section, .export-section { padding: 20px; }
       .stat-value { font-size: 1.5rem; }
       .sidebar { width: 100%; left: -100%; }
       .history-tabs { flex-direction: column; }
@@ -674,20 +392,21 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 
-  <!-- Firebase SDK (Compatibility Version) -->
+  <!-- Firebase SDK (compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 
-  <!-- PDF Libraries -->
+  <!-- PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-  <!-- Chart.js for Profit Tracker -->
+  <!-- Chart -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
-  <!-- Login/Signup Page -->
+
+  <!-- LOGIN PAGE -->
   <div id="login-page" class="page active">
     <div class="auth-container">
       <div class="auth-card">
@@ -702,8 +421,7 @@
           <button class="auth-tab" id="signup-tab" data-i18n="signup">Sign Up</button>
         </div>
 
-        <!-- Login Form -->
-        <form class="auth-form" id="login-form" style="display: block;">
+        <form class="auth-form" id="login-form" style="display:block;">
           <div class="form-group">
             <label for="login-username">Email</label>
             <input type="email" id="login-username" class="form-control" placeholder="Enter your email" required />
@@ -711,96 +429,70 @@
 
           <div class="form-group">
             <label for="login-password" data-i18n="password">Password</label>
-            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" data-i18n-placeholder="password" required />
-            <span class="password-toggle" id="login-password-toggle">
-              <i class="fas fa-eye"></i>
-            </span>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required />
+            <span class="password-toggle" id="login-password-toggle"><i class="fas fa-eye"></i></span>
           </div>
 
-          <button type="submit" class="auth-btn" data-i18n="loginToDashboard">
-            <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+          <button type="submit" class="auth-btn">
+            <i class="fas fa-sign-in-alt"></i> <span data-i18n="loginToDashboard">Login to Dashboard</span>
           </button>
 
           <div class="forgot-password">
             <a href="#" id="forgot-password-link" data-i18n="forgotPassword">Forgot Password?</a>
           </div>
 
-          <div class="error-message" id="login-error">Invalid username or password. Please try again.</div>
+          <div class="error-message" id="login-error">Invalid username or password.</div>
         </form>
 
-        <!-- Signup Form -->
-        <form class="auth-form" id="signup-form" style="display: none;">
+        <form class="auth-form" id="signup-form" style="display:none;">
           <div class="form-group">
             <label for="signup-username" data-i18n="chooseUsername">Username</label>
-            <input type="text" id="signup-username" class="form-control" placeholder="Choose a username" data-i18n-placeholder="chooseUsername" required />
+            <input type="text" id="signup-username" class="form-control" placeholder="Choose a username" required />
           </div>
 
           <div class="form-group">
             <label for="signup-email" data-i18n="email">Email</label>
-            <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" data-i18n-placeholder="email" required />
+            <input type="email" id="signup-email" class="form-control" placeholder="Enter your email" required />
           </div>
 
           <div class="form-group">
             <label for="signup-phone" data-i18n="phoneNumber">Phone Number</label>
-            <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number" data-i18n-placeholder="phoneNumber" required />
+            <input type="tel" id="signup-phone" class="form-control" placeholder="Enter your phone number" required />
           </div>
 
           <div class="form-group">
             <label for="signup-password" data-i18n="password">Password</label>
-            <input type="password" id="signup-password" class="form-control" placeholder="Create a password" data-i18n-placeholder="password" required />
-            <span class="password-toggle" id="signup-password-toggle">
-              <i class="fas fa-eye"></i>
-            </span>
+            <input type="password" id="signup-password" class="form-control" placeholder="Create a password" required />
+            <span class="password-toggle" id="signup-password-toggle"><i class="fas fa-eye"></i></span>
           </div>
 
           <div class="form-group">
             <label for="signup-confirm-password" data-i18n="confirmPassword">Confirm Password</label>
-            <input type="password" id="signup-confirm-password" class="form-control" placeholder="Confirm your password" data-i18n-placeholder="confirmPassword" required />
-            <span class="password-toggle" id="signup-confirm-password-toggle">
-              <i class="fas fa-eye"></i>
-            </span>
+            <input type="password" id="signup-confirm-password" class="form-control" placeholder="Confirm your password" required />
+            <span class="password-toggle" id="signup-confirm-password-toggle"><i class="fas fa-eye"></i></span>
           </div>
 
-          <button type="submit" class="auth-btn" id="signup-submit-btn" data-i18n="createAccount">
-            <i class="fas fa-user-plus"></i> Create Account
+          <button type="submit" class="auth-btn" id="signup-submit-btn">
+            <i class="fas fa-user-plus"></i> <span data-i18n="createAccount">Create Account</span>
           </button>
 
-          <div class="error-message" id="signup-error">Please check your information and try again.</div>
-          <div class="success-message" id="signup-success">Account created successfully! You can now login.</div>
+          <div class="error-message" id="signup-error">Please check your info.</div>
+          <div class="success-message" id="signup-success">Account created successfully! Login now.</div>
         </form>
 
-        <!-- Forgot Password Form -->
-        <form class="auth-form" id="forgot-password-form" style="display: none;">
+        <!-- Forgot Password (Simulated OTP) -->
+        <form class="auth-form" id="forgot-password-form" style="display:none;">
           <div class="form-group">
-            <label for="forgot-email" data-i18n="email">Email Address</label>
-            <input type="email" id="forgot-email" class="form-control" placeholder="Enter your email" data-i18n-placeholder="email" required />
+            <label for="forgot-email" data-i18n="email">Email</label>
+            <input type="email" id="forgot-email" class="form-control" placeholder="Enter your email" required />
           </div>
 
-          <button type="submit" class="auth-btn" data-i18n="sendOTP">
-            <i class="fas fa-key"></i> Send OTP
+          <button type="submit" class="auth-btn">
+            <i class="fas fa-key"></i> <span data-i18n="sendOTP">Send OTP</span>
           </button>
 
-          <div class="otp-container" id="forgot-otp-container">
-            <div class="otp-inputs">
-              <input type="text" class="otp-input" maxlength="1" />
-              <input type="text" class="otp-input" maxlength="1" />
-              <input type="text" class="otp-input" maxlength="1" />
-              <input type="text" class="otp-input" maxlength="1" />
-              <input type="text" class="otp-input" maxlength="1" />
-              <input type="text" class="otp-input" maxlength="1" />
-            </div>
-
-            <button type="button" class="auth-btn" id="verify-otp-btn" data-i18n="verifyOTP">
-              <i class="fas fa-check"></i> Verify OTP
-            </button>
-
-            <div class="resend-otp" id="resend-otp" data-i18n="resendOTP">
-              Didn't receive OTP? Resend in <span id="otp-timer">60</span>s
-            </div>
-          </div>
-
-          <div class="error-message" id="forgot-error">Please enter a valid email address.</div>
-          <div class="success-message" id="forgot-success">OTP sent to your email successfully!</div>
+          <div class="success-message" id="forgot-success">OTP sent (demo)</div>
+          <div class="error-message" id="forgot-error">Enter valid email</div>
         </form>
 
         <div class="switch-auth">
@@ -811,14 +503,12 @@
     </div>
   </div>
 
-  <!-- Dashboard Page -->
+  <!-- DASHBOARD -->
   <div id="dashboard-page" class="page">
     <div class="app-body">
       <div class="top-nav">
         <div class="nav-left">
-          <button class="hamburger-btn" id="hamburger-btn">
-            <i class="fas fa-bars"></i>
-          </button>
+          <button class="hamburger-btn" id="hamburger-btn"><i class="fas fa-bars"></i></button>
           <div class="nav-title" data-i18n="dashboardTitle">Dashboard - VYAPAAR-SAATHI</div>
         </div>
         <div>
@@ -833,44 +523,33 @@
         <ul class="sidebar-menu">
           <li class="sidebar-item">
             <a class="sidebar-link active" onclick="showPage('dashboard')">
-              <i class="fas fa-chart-pie"></i>
-              <span data-i18n="todaysSummary">Today's Summary</span>
+              <i class="fas fa-chart-pie"></i> <span data-i18n="todaysSummary">Today's Summary</span>
             </a>
           </li>
-
           <li class="sidebar-item">
             <a class="sidebar-link" onclick="showPage('recent-sales')">
-              <i class="fas fa-receipt"></i>
-              <span data-i18n="recentSales">Recent Sales</span>
+              <i class="fas fa-receipt"></i> <span data-i18n="recentSales">Recent Sales</span>
             </a>
           </li>
-
           <li class="sidebar-item">
             <a class="sidebar-link" onclick="showPage('sales-history')">
-              <i class="fas fa-chart-line"></i>
-              <span data-i18n="saleHistory">Sale History</span>
+              <i class="fas fa-chart-line"></i> <span data-i18n="saleHistory">Sale History</span>
             </a>
           </li>
-
           <li class="sidebar-item">
             <a class="sidebar-link" onclick="showPage('profit-tracker')">
-              <i class="fas fa-chart-line"></i>
-              <span data-i18n="profitTracker">Profit Tracker</span>
+              <i class="fas fa-chart-line"></i> <span data-i18n="profitTracker">Profit Tracker</span>
             </a>
           </li>
-
           <li class="sidebar-item">
             <a class="sidebar-link" onclick="showPage('export-data')">
-              <i class="fas fa-download"></i>
-              <span data-i18n="exportData">Export Data</span>
+              <i class="fas fa-download"></i> <span data-i18n="exportData">Export Data</span>
             </a>
           </li>
-
           <li class="sidebar-item">
             <a class="sidebar-link" id="sidebar-language-toggle">
-              <i class="fas fa-globe"></i>
-              <span data-i18n="language">Language</span>
-              <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+              <i class="fas fa-globe"></i> <span data-i18n="language">Language</span>
+              <i class="fas fa-chevron-down" style="margin-left:auto;"></i>
             </a>
             <div class="language-dropdown" id="sidebar-language-dropdown"></div>
           </li>
@@ -878,8 +557,7 @@
 
         <div class="sidebar-footer">
           <button class="sidebar-logout" id="sidebar-logout">
-            <i class="fas fa-sign-out-alt"></i>
-            <span data-i18n="logout">Logout</span>
+            <i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Logout</span>
           </button>
         </div>
       </div>
@@ -893,7 +571,7 @@
             <p data-i18n="dashboardSubtitle">Just enter amount - we'll handle the rest</p>
           </div>
 
-          <div class="current-date" id="current-date">
+          <div class="current-date">
             <button class="date-btn" id="prev-date"><i class="fas fa-chevron-left"></i></button>
             <span id="date-display"></span>
             <button class="date-btn" id="next-date"><i class="fas fa-chevron-right"></i></button>
@@ -901,7 +579,7 @@
 
           <div class="quick-input">
             <div class="input-group">
-              <input type="number" class="amount-input" id="amount-input" placeholder="0" data-i18n-placeholder="enterAmount" min="0" step="0.01" />
+              <input type="number" class="amount-input" id="amount-input" placeholder="0" min="0" step="0.01" />
             </div>
 
             <div class="payment-buttons">
@@ -924,17 +602,14 @@
                 <div class="stat-label" data-i18n="cashSales">Cash Sales</div>
                 <div class="stat-value" id="cash-total">₹0</div>
               </div>
-
               <div class="stat-card digital-stat">
                 <div class="stat-label" data-i18n="digitalSales">Digital Sales</div>
                 <div class="stat-value" id="digital-total">₹0</div>
               </div>
-
               <div class="stat-card total-stat">
                 <div class="stat-label" data-i18n="totalSales">Total Sales</div>
                 <div class="stat-value" id="total-sales">₹0</div>
               </div>
-
               <div class="stat-card items-stat">
                 <div class="stat-label" data-i18n="transactions">Transactions</div>
                 <div class="stat-value" id="transactions-count">0</div>
@@ -952,7 +627,6 @@
               <p data-i18n="addFirstSale">Add your first sale above</p>
             </div>
           </div>
-
           <div class="view-all-link" onclick="showPage('recent-sales')">
             <i class="fas fa-list"></i> <span data-i18n="viewAllSales">View All Sales for Today</span>
           </div>
@@ -961,7 +635,7 @@
     </div>
   </div>
 
-  <!-- Recent Sales Page -->
+  <!-- RECENT SALES PAGE -->
   <div id="recent-sales-page" class="page">
     <div class="app-body">
       <div class="top-nav">
@@ -984,8 +658,8 @@
             <p data-i18n="recentSalesSubtitle">View all recent transactions</p>
           </div>
 
-          <div class="recent-sales">
-            <h2 data-i18n="todaysSales">Today's Sales</h2>
+          <div class="recent-sales-dashboard" style="margin: 0;">
+            <h3 style="margin-bottom: 15px;"><i class="fas fa-calendar-day"></i> <span data-i18n="todaysSales">Today's Sales</span></h3>
             <div class="sales-list" id="sales-list">
               <div class="empty-state">
                 <i class="fas fa-receipt"></i>
@@ -994,12 +668,13 @@
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Sales History Page -->
+  <!-- SALES HISTORY PAGE -->
   <div id="sales-history-page" class="page">
     <div class="app-body">
       <div class="top-nav">
@@ -1034,11 +709,11 @@
             <div class="history-content active" id="7days-content">
               <div class="history-stats">
                 <div class="stat-card">
-                  <div class="stat-label" data-i18n="dayTotal">7-Day Total</div>
+                  <div class="stat-label">7-Day Total</div>
                   <div class="stat-value" id="7days-total">₹0</div>
                 </div>
                 <div class="stat-card">
-                  <div class="stat-label" data-i18n="dailyAverage">Daily Average</div>
+                  <div class="stat-label">Daily Avg</div>
                   <div class="stat-value" id="7days-avg">₹0</div>
                 </div>
               </div>
@@ -1048,11 +723,11 @@
             <div class="history-content" id="30days-content">
               <div class="history-stats">
                 <div class="stat-card">
-                  <div class="stat-label" data-i18n="dayTotal">30-Day Total</div>
+                  <div class="stat-label">30-Day Total</div>
                   <div class="stat-value" id="30days-total">₹0</div>
                 </div>
                 <div class="stat-card">
-                  <div class="stat-label" data-i18n="dailyAverage">Daily Average</div>
+                  <div class="stat-label">Daily Avg</div>
                   <div class="stat-value" id="30days-avg">₹0</div>
                 </div>
               </div>
@@ -1062,23 +737,24 @@
             <div class="history-content" id="month-content">
               <div class="history-stats">
                 <div class="stat-card">
-                  <div class="stat-label" data-i18n="monthTotal">Month Total</div>
+                  <div class="stat-label">Month Total</div>
                   <div class="stat-value" id="month-total">₹0</div>
                 </div>
                 <div class="stat-card">
-                  <div class="stat-label" data-i18n="daysRecorded">Days Recorded</div>
+                  <div class="stat-label">Days Recorded</div>
                   <div class="stat-value" id="month-days">0</div>
                 </div>
               </div>
               <div class="history-list" id="month-list"></div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Profit Tracker Page -->
+  <!-- PROFIT TRACKER PAGE -->
   <div id="profit-tracker-page" class="page">
     <div class="app-body">
       <div class="top-nav">
@@ -1101,45 +777,54 @@
             <p data-i18n="profitTrackerSubtitle">Track your profits and losses</p>
           </div>
 
-          <div class="profit-tracker-section" style="padding: 25px;">
-            <div class="time-range-toggle" style="display: flex; gap: 10px; margin-bottom: 20px;">
-              <button class="history-tab active" id="profit-7days" onclick="loadProfitData('7days')" data-i18n="last7Days">Last 7 Days</button>
-              <button class="history-tab" id="profit-month" onclick="loadProfitData('month')" data-i18n="thisMonth">This Month</button>
-            </div>
-
-            <!-- ✅ NEW: Profit margin input -->
-            <div style="margin-bottom: 15px; display:flex; gap:10px;">
-              <input id="profit-margin" type="number" min="0" max="100"
-                placeholder="Profit % (example 30)"
-                style="flex:1; padding:12px; border-radius:10px; border:2px solid var(--border-color);" />
-              <button class="history-tab" onclick="saveProfitMargin()">Save</button>
-            </div>
-
-            <div class="profit-stats" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
-              <div class="stat-card" style="background: #d4edda; border-color: #c3e6cb;">
-                <div class="stat-label" data-i18n="profit">Profit</div>
-                <div class="stat-value" id="profit-amount" style="color: #28a745;">₹0</div>
-                <div class="stat-period" id="profit-period" style="color: #7f8c8d; font-size: 0.9rem;">Last 7 Days</div>
+          <div style="padding:25px;">
+            <!-- REAL INPUT CONFIG -->
+            <div class="profit-inputs">
+              <div class="profit-input-card">
+                <label>Profit %</label>
+                <input type="number" id="profitPercent" min="0" max="100" step="0.1" placeholder="Eg: 40" />
               </div>
-
-              <div class="stat-card" style="background: #f8d7da; border-color: #f5c6cb;">
-                <div class="stat-label" data-i18n="loss">Loss</div>
-                <div class="stat-value" id="loss-amount" style="color: #e74c3c;">₹0</div>
-                <div class="stat-period" id="loss-period" style="color: #7f8c8d; font-size: 0.9rem;">Last 7 Days</div>
+              <div class="profit-input-card">
+                <label>Expense %</label>
+                <input type="number" id="expensePercent" min="0" max="100" step="0.1" placeholder="Eg: 60" />
               </div>
             </div>
 
-            <div class="profit-graph" style="margin-top: 20px;">
-              <h3 style="margin-bottom: 15px; color: var(--text-primary);" data-i18n="profitVsLoss">Profit vs Loss</h3>
-              <canvas id="profitChart" style="width: 100%; height: 250px; background: var(--card-bg); border-radius: 10px; padding: 15px;"></canvas>
+            <button class="save-profit-config" id="saveProfitConfig">
+              <i class="fas fa-save"></i> Save Profit Settings
+            </button>
+
+            <div class="time-range-toggle" style="display:flex;gap:10px;margin-bottom:20px;">
+              <button class="history-tab active" id="profit-7days" onclick="loadProfitData('7days')">Last 7 Days</button>
+              <button class="history-tab" id="profit-month" onclick="loadProfitData('month')">This Month</button>
+            </div>
+
+            <div class="history-stats">
+              <div class="stat-card" style="background:#d4edda;border-color:#c3e6cb;">
+                <div class="stat-label">Profit</div>
+                <div class="stat-value" id="profit-amount" style="color:#28a745;">₹0</div>
+                <div id="profit-period" style="color:var(--text-secondary);font-size:0.9rem;">Last 7 Days</div>
+              </div>
+
+              <div class="stat-card" style="background:#f8d7da;border-color:#f5c6cb;">
+                <div class="stat-label">Expenses</div>
+                <div class="stat-value" id="loss-amount" style="color:#e74c3c;">₹0</div>
+                <div id="loss-period" style="color:var(--text-secondary);font-size:0.9rem;">Last 7 Days</div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;">
+              <h3 style="margin-bottom:15px;color:var(--text-primary);">Profit vs Expense</h3>
+              <canvas id="profitChart" style="width:100%;height:250px;background:var(--card-bg);border-radius:10px;padding:15px;"></canvas>
             </div>
           </div>
+
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Export Data Page -->
+  <!-- EXPORT DATA PAGE -->
   <div id="export-data-page" class="page">
     <div class="app-body">
       <div class="top-nav">
@@ -1163,25 +848,36 @@
           </div>
 
           <div class="export-section">
-            <button class="export-btn" id="download-csv" style="background: #27ae60;">
-              <i class="fas fa-file-csv"></i> <span data-i18n="downloadCSV">Download CSV</span>
+            <button class="export-btn" id="download-csv" style="background:#27ae60;">
+              <i class="fas fa-file-csv"></i> Download CSV (All)
             </button>
 
-            <button class="export-btn" id="download-pdf" style="background: #e74c3c; margin-left: 10px;">
-              <i class="fas fa-file-pdf"></i> <span data-i18n="downloadPDF">Download PDF Report</span>
+            <button class="export-btn" id="download-monthly-csv" style="background:#16a085;">
+              <i class="fas fa-calendar"></i> Monthly CSV
             </button>
 
-            <p style="margin-top: 15px; color: var(--text-secondary);" data-i18n="exportDescription">
-              Download your sales data in CSV format for further analysis or PDF for reporting.
+            <button class="export-btn" id="download-pdf" style="background:#e74c3c;">
+              <i class="fas fa-file-pdf"></i> PDF Report (All)
+            </button>
+
+            <button class="export-btn" id="download-monthly-pdf" style="background:#c0392b;">
+              <i class="fas fa-calendar-check"></i> Monthly PDF
+            </button>
+
+            <p style="margin-top:15px;color:var(--text-secondary);">
+              Export sales data (All time or Monthly).
             </p>
           </div>
+
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // === FIREBASE CONFIGURATION ===
+    /* ==========================
+        FIREBASE CONFIG
+    =========================== */
     const firebaseConfig = {
       apiKey: "AIzaSyC_vCH26WA_MJG1lJjomfKKYmKHM7M7rog",
       authDomain: "quickcount-f7e8b.firebaseapp.com",
@@ -1192,47 +888,27 @@
       measurementId: "G-GY126908BB",
     };
 
-    const app = firebase.initializeApp(firebaseConfig);
+    firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.firestore();
 
-    // Enable offline persistence
     db.enablePersistence()
       .then(() => console.log("✅ Firestore offline persistence enabled"))
       .catch((err) => console.log("⚠️ Offline persistence error:", err.code || err));
 
-    // Keys
-    const CURRENT_USER_KEY = "currentVyapaarSaathiUser";
-    const SALES_DATA_KEY = "vyapaarSaathiData";
+    /* ==========================
+        GLOBAL
+    =========================== */
     const LANGUAGE_KEY = "selectedLanguage";
-    const PROFIT_MARGIN_KEY = "vyapaar_profit_margin";
+    const PROFIT_CONFIG_KEY = "vyapaarProfitConfig";
 
-    // Global variables
     let salesData = { sales: [], dailySummary: {} };
     let currentDate = new Date().toISOString().split("T")[0];
-    let otpTimer;
     let profitChart = null;
 
-    // ===== PROFIT MARGIN =====
-    function getProfitMargin() {
-      return parseFloat(localStorage.getItem(PROFIT_MARGIN_KEY) || "30");
-    }
-
-    function saveProfitMargin() {
-      const input = document.getElementById("profit-margin");
-      const val = parseFloat(input.value);
-
-      if (isNaN(val) || val < 0 || val > 100) {
-        showNotification("❌ Profit % must be 0-100");
-        return;
-      }
-
-      localStorage.setItem(PROFIT_MARGIN_KEY, String(val));
-      showNotification("✅ Profit margin saved");
-      loadProfitData("7days");
-    }
-
-    // ===== LANGUAGE SUPPORT =====
+    /* ==========================
+        TRANSLATIONS (minimal)
+    =========================== */
     const translations = {
       en: {
         appTitle: "VYAPAAR-SAATHI",
@@ -1250,13 +926,10 @@
         confirmPassword: "Confirm Password",
         createAccount: "Create Account",
         sendOTP: "Send OTP",
-        verifyOTP: "Verify OTP",
-        resendOTP: "Didn't receive OTP? Resend in",
 
         dashboardTitle: "Dashboard - VYAPAAR-SAATHI",
         quickCountPro: "VYAPAAR-SAATHI Pro",
         dashboardSubtitle: "Just enter amount - we'll handle the rest",
-        enterAmount: "0",
         cash: "Cash",
         digital: "Digital",
         todaySummary: "Today's Summary",
@@ -1268,47 +941,28 @@
         noSalesToday: "No sales yet today",
         addFirstSale: "Add your first sale above",
         viewAllSales: "View All Sales for Today",
-
         todaysSummary: "Today's Summary",
         saleHistory: "Sale History",
         profitTracker: "Profit Tracker",
         exportData: "Export Data",
         language: "Language",
         logout: "Logout",
-
         recentSalesTitle: "Recent Sales",
         recentSalesSubtitle: "View all recent transactions",
         todaysSales: "Today's Sales",
         addFirstSaleFromDashboard: "Add your first sale from the dashboard",
-
         salesHistoryTitle: "Sales History",
         salesHistorySubtitle: "View past performance and trends",
         historicalData: "Historical Data",
         last7Days: "Last 7 Days",
         last30Days: "Last 30 Days",
         thisMonth: "This Month",
-        dayTotal: "Day Total",
-        dailyAverage: "Daily Average",
-        monthTotal: "Month Total",
-        daysRecorded: "Days Recorded",
-
         exportDataTitle: "Export Data",
         exportDataSubtitle: "Download your data in different formats",
-        downloadCSV: "Download CSV",
-        downloadPDF: "Download PDF Report",
-        exportDescription:
-          "Download your sales data in CSV format for further analysis or PDF for reporting.",
-        exportSuccess: "File downloaded successfully!",
-
         profitTrackerTitle: "Profit Tracker",
         profitTrackerSubtitle: "Track your profits and losses",
-        profit: "Profit",
-        loss: "Loss",
-        profitVsLoss: "Profit vs Loss",
-
         darkMode: "Dark Mode",
         lightMode: "Light Mode",
-        invalidAmount: "Please enter a valid amount",
       },
       hi: {
         appTitle: "व्यापार-साथी",
@@ -1326,13 +980,10 @@
         confirmPassword: "पासवर्ड कन्फर्म करें",
         createAccount: "खाता बनाएं",
         sendOTP: "OTP भेजें",
-        verifyOTP: "OTP वेरीफाई करें",
-        resendOTP: "OTP नहीं मिला? दोबारा भेजें",
 
         dashboardTitle: "डैशबोर्ड - व्यापार-साथी",
         quickCountPro: "व्यापार-साथी प्रो",
         dashboardSubtitle: "बस अमाउंट डालें - बाकी हम संभाल लेंगे",
-        enterAmount: "0",
         cash: "कैश",
         digital: "डिजिटल",
         todaySummary: "आज का सारांश",
@@ -1344,130 +995,34 @@
         noSalesToday: "आज अभी तक कोई सेल्स नहीं",
         addFirstSale: "ऊपर से अपनी पहली सेल्स जोड़ें",
         viewAllSales: "आज की सभी सेल्स देखें",
-
         todaysSummary: "आज का सारांश",
         saleHistory: "सेल्स हिस्ट्री",
         profitTracker: "प्रॉफिट ट्रैकर",
-        exportData: "डेटा एक्सपोर्ट करें",
+        exportData: "डेटा एक्सपोर्ट",
         language: "भाषा",
         logout: "लॉगआउट",
-
         recentSalesTitle: "हाल की सेल्स",
         recentSalesSubtitle: "सभी हाल के ट्रांजैक्शन देखें",
         todaysSales: "आज की सेल्स",
         addFirstSaleFromDashboard: "डैशबोर्ड से अपनी पहली सेल्स जोड़ें",
-
         salesHistoryTitle: "सेल्स हिस्ट्री",
         salesHistorySubtitle: "पिछला परफॉर्मेंस और ट्रेंड्स देखें",
         historicalData: "ऐतिहासिक डेटा",
         last7Days: "पिछले 7 दिन",
         last30Days: "पिछले 30 दिन",
         thisMonth: "इस महीने",
-        dayTotal: "दिन का कुल",
-        dailyAverage: "दैनिक औसत",
-        monthTotal: "महीने का कुल",
-        daysRecorded: "रिकॉर्ड किए गए दिन",
-
         exportDataTitle: "डेटा एक्सपोर्ट करें",
-        exportDataSubtitle: "अलग-अलग फॉर्मेट में अपना डेटा डाउनलोड करें",
-        downloadCSV: "CSV डाउनलोड करें",
-        downloadPDF: "PDF रिपोर्ट डाउनलोड करें",
-        exportDescription:
-          "अपना सेल्स डेटा CSV फॉर्मेट में एनालिसिस के लिए या PDF में रिपोर्टिंग के लिए डाउनलोड करें।",
-        exportSuccess: "फाइल सफलतापूर्वक डाउनलोड हो गई!",
-
+        exportDataSubtitle: "अलग-अलग फॉर्मेट में डाउनलोड करें",
         profitTrackerTitle: "प्रॉफिट ट्रैकर",
-        profitTrackerSubtitle: "अपने प्रॉफिट और लॉस ट्रैक करें",
-        profit: "प्रॉफिट",
-        loss: "लॉस",
-        profitVsLoss: "प्रॉफिट बनाम लॉस",
-
+        profitTrackerSubtitle: "प्रॉफिट और खर्च ट्रैक करें",
         darkMode: "डार्क मोड",
         lightMode: "लाइट मोड",
-        invalidAmount: "कृपया सही अमाउंट डालें",
-      },
-      kn: {
-        appTitle: "ವ್ಯಾಪಾರ-ಸಾಥಿ",
-        appSubtitle: "ವೇಗವಾದ ಮತ್ತು ಸುರಕ್ಷಿತ ಮಾರಾಟ ಟ್ರ್ಯಾಕಿಂಗ್",
-        login: "ಲಾಗಿನ್",
-        signup: "ಸೈನ್ ಅಪ್",
-        password: "ಪಾಸ್ವರ್ಡ್",
-        loginToDashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಲಾಗಿನ್ ಮಾಡಿ",
-        forgotPassword: "ಪಾಸ್ವರ್ಡ್ ಮರೆತಿರಾ?",
-        dontHaveAccount: "ಖಾತೆ ಇಲ್ಲವೇ? ",
-        alreadyHaveAccount: "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ",
-        chooseUsername: "ಬಳಕೆದಾರಹೆಸರು ಆರಿಸಿ",
-        email: "ಇಮೇಲ್",
-        phoneNumber: "ಫೋನ್ ನಂಬರ್",
-        confirmPassword: "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
-        createAccount: "ಖಾತೆ ರಚಿಸಿ",
-        sendOTP: "OTP ಕಳುಹಿಸಿ",
-        verifyOTP: "OTP ಪರಿಶೀಲಿಸಿ",
-        resendOTP: "OTP ಸಿಕ್ಕಿಲ್ಲವೇ? ಮರುಕಳುಹಿಸಿ",
-
-        dashboardTitle: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ - ವ್ಯಾಪಾರ-ಸಾಥಿ",
-        quickCountPro: "ವ್ಯಾಪಾರ-ಸಾಥಿ ಪ್ರೋ",
-        dashboardSubtitle: "ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ - ಉಳಿದದ್ದನ್ನು ನಾವು ನೋಡಿಕೊಳ್ಳುತ್ತೇವೆ",
-        enterAmount: "0",
-        cash: "ರೋಕಡ",
-        digital: "ಡಿಜಿಟಲ್",
-        todaySummary: "ಇಂದಿನ ಸಾರಾಂಶ",
-        cashSales: "ರೋಕಡ ಮಾರಾಟ",
-        digitalSales: "ಡಿಜಿಟಲ್ ಮಾರಾಟ",
-        totalSales: "ಒಟ್ಟು ಮಾರಾಟ",
-        transactions: "ವಹಿವಾಟುಗಳು",
-        recentSales: "ಇತ್ತೀಚಿನ ಮಾರಾಟ",
-        noSalesToday: "ಇಂದು ಯಾವುದೇ ಮಾರಾಟಗಳಿಲ್ಲ",
-        addFirstSale: "ಮೊದಲ ಮಾರಾಟವನ್ನು ಮೇಲೆ ಸೇರಿಸಿ",
-        viewAllSales: "ಇಂದಿನ ಎಲ್ಲಾ ಮಾರಾಟಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
-
-        todaysSummary: "ಇಂದಿನ ಸಾರಾಂಶ",
-        saleHistory: "ಮಾರಾಟ ಇತಿಹಾಸ",
-        profitTracker: "ಲಾಭ ಟ್ರ್ಯಾಕರ್",
-        exportData: "ಡೇಟಾ ರಫ್ತು ಮಾಡಿ",
-        language: "ಭಾಷೆ",
-        logout: "ಲಾಗ್ ಔಟ್",
-
-        recentSalesTitle: "ಇತ್ತೀಚಿನ ಮಾರಾಟ",
-        recentSalesSubtitle: "ಎಲ್ಲಾ ಇತ್ತೀಚಿನ ವಹಿವಾಟುಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
-        todaysSales: "ಇಂದಿನ ಮಾರಾಟ",
-        addFirstSaleFromDashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಿಂದ ನಿಮ್ಮ ಮೊದಲ ಮಾರಾಟವನ್ನು ಸೇರಿಸಿ",
-
-        salesHistoryTitle: "ಮಾರಾಟ ಇತಿಹಾಸ",
-        salesHistorySubtitle: "ಹಿಂದಿನ ಕಾರ್ಯಕ್ಷಮತೆ ಮತ್ತು ಪ್ರವೃತ್ತಿಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
-        historicalData: "ಐತಿಹಾಸಿಕ ಡೇಟಾ",
-        last7Days: "ಕಳೆದ 7 ದಿನಗಳು",
-        last30Days: "ಕಳೆದ 30 ದಿನಗಳು",
-        thisMonth: "ಈ ತಿಂಗಳು",
-        dayTotal: "ದಿನದ ಒಟ್ಟು",
-        dailyAverage: "ದೈನಂದಿನ ಸರಾಸರಿ",
-        monthTotal: "ತಿಂಗಳ ಒಟ್ಟು",
-        daysRecorded: "ರೆಕಾರ್ಡ್ ಮಾಡಿದ ದಿನಗಳು",
-
-        exportDataTitle: "ಡೇಟಾ ರಫ್ತು ಮಾಡಿ",
-        exportDataSubtitle: "ನಿಮ್ಮ ಡೇಟಾವನ್ನು ವಿಭಿನ್ನ ಸ್ವರೂಪಗಳಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-        downloadCSV: "CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-        downloadPDF: "PDF ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-        exportDescription:
-          "ನಿಮ್ಮ ಮಾರಾಟ ಡೇಟಾವನ್ನು CSV ಸ್ವರೂಪದಲ್ಲಿ ಮುಂದಿನ ವಿಶ್ಲೇಷಣೆಗಾಗಿ ಅಥವಾ PDF ನಲ್ಲಿ ವರದಿಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
-        exportSuccess: "ಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಯಿತು!",
-
-        profitTrackerTitle: "ಲಾಭ ಟ್ರ್ಯಾಕರ್",
-        profitTrackerSubtitle: "ನಿಮ್ಮ ಲಾಭ ಮತ್ತು ನಷ್ಟವನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
-        profit: "ಲಾಭ",
-        loss: "ನಷ್ಟ",
-        profitVsLoss: "ಲಾಭ vs ನಷ್ಟ",
-
-        darkMode: "ಡಾರ್ಕ್ ಮೋಡ್",
-        lightMode: "ಲೈಟ್ ಮೋಡ್",
-        invalidAmount: "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ",
-      },
+      }
     };
 
     const languages = [
       { code: "en", name: "English", flag: "🇺🇸" },
-      { code: "hi", name: "Hindi", flag: "🇮🇳" },
-      { code: "kn", name: "Kannada", flag: "🇮🇳" },
+      { code: "hi", name: "Hindi", flag: "🇮🇳" }
     ];
 
     let currentLanguage = localStorage.getItem(LANGUAGE_KEY) || "en";
@@ -1477,74 +1032,59 @@
       return langData[key] || translations["en"][key] || key;
     }
 
-    function updateThemeToggleText() {
-      const isDark = document.body.classList.contains("dark-mode");
-      const themeKey = isDark ? "lightMode" : "darkMode";
-
-      document.querySelectorAll(".theme-toggle span").forEach((span) => {
-        span.textContent = translate(themeKey);
-      });
-    }
-
     function updateUIText() {
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         el.textContent = translate(key);
       });
-
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        el.placeholder = translate(key);
-      });
-
       updateThemeToggleText();
     }
 
+    /* ==========================
+        UI HELPERS
+    =========================== */
     function showNotification(message) {
       const existing = document.querySelector(".notification");
       if (existing) existing.remove();
-
-      const notification = document.createElement("div");
-      notification.className = "notification";
-      notification.textContent = message;
-      document.body.appendChild(notification);
-
-      setTimeout(() => {
-        if (notification.parentNode) notification.remove();
-      }, 3000);
+      const n = document.createElement("div");
+      n.className = "notification";
+      n.textContent = message;
+      document.body.appendChild(n);
+      setTimeout(() => { if (n.parentNode) n.remove(); }, 2500);
     }
 
-    function getLanguageName(code) {
-      const lang = languages.find((l) => l.code === code);
-      return lang ? lang.name : "Unknown";
+    function updateThemeToggleText() {
+      const isDark = document.body.classList.contains("dark-mode");
+      const key = isDark ? "lightMode" : "darkMode";
+      document.querySelectorAll(".theme-toggle span").forEach(span => span.textContent = translate(key));
     }
 
-    function selectLanguage(code) {
-      currentLanguage = code;
-      localStorage.setItem(LANGUAGE_KEY, code);
-      setupLanguageDropdown();
-      updateUIText();
-      showNotification(`Language changed to ${getLanguageName(code)}`);
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      const theme = isDark ? "dark" : "light";
+      localStorage.setItem("vyapaarSaathiTheme", theme);
+      document.querySelectorAll(".theme-toggle i").forEach(icon => icon.className = isDark ? "fas fa-sun" : "fas fa-moon");
+      updateThemeToggleText();
     }
 
     function setupLanguageDropdown() {
       const dropdown = document.getElementById("sidebar-language-dropdown");
       if (!dropdown) return;
-
       dropdown.innerHTML = "";
-      languages.forEach((lang) => {
+
+      languages.forEach(lang => {
         const option = document.createElement("div");
         option.className = "language-option";
         if (lang.code === currentLanguage) option.classList.add("active");
 
-        option.innerHTML = `
-          <span class="language-flag">${lang.flag}</span>
-          <span>${lang.name}</span>
-        `;
-
+        option.innerHTML = `<span class="language-flag">${lang.flag}</span><span>${lang.name}</span>`;
         option.addEventListener("click", (e) => {
           e.stopPropagation();
-          selectLanguage(lang.code);
+          currentLanguage = lang.code;
+          localStorage.setItem(LANGUAGE_KEY, currentLanguage);
+          setupLanguageDropdown();
+          updateUIText();
+          showNotification("Language changed to " + lang.name);
           closeLanguageDropdown();
         });
 
@@ -1562,322 +1102,240 @@
       if (dropdown) dropdown.classList.remove("active");
     }
 
-    // ===== THEME =====
-    function toggleTheme() {
-      const isDark = document.body.classList.toggle("dark-mode");
-      const theme = isDark ? "dark" : "light";
-      localStorage.setItem("vyapaarSaathiTheme", theme);
-      updateThemeToggle(theme);
+    function toggleSidebar() {
+      document.getElementById("sidebar")?.classList.toggle("active");
+      document.getElementById("sidebar-overlay")?.classList.toggle("active");
     }
 
-    function updateThemeToggle(theme) {
-      document.querySelectorAll(".theme-toggle i").forEach((icon) => {
-        icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
-      });
-      updateThemeToggleText();
+    function closeSidebar() {
+      document.getElementById("sidebar")?.classList.remove("active");
+      document.getElementById("sidebar-overlay")?.classList.remove("active");
     }
 
-    // ===== PAGE MGMT =====
-    function showPage(pageName) {
-      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-      const target = document.getElementById(pageName + "-page");
-      if (target) target.classList.add("active");
+    function showPage(page) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(page + "-page")?.classList.add("active");
 
       closeSidebar();
       closeLanguageDropdown();
 
-      if (pageName === "dashboard") loadDashboardData();
-      if (pageName === "recent-sales") loadRecentSales();
-      if (pageName === "sales-history") loadSalesHistory();
-      if (pageName === "profit-tracker") loadProfitData("7days");
-    }
-
-    function toggleSidebar() {
-      const sidebar = document.getElementById("sidebar");
-      const overlay = document.getElementById("sidebar-overlay");
-      if (!sidebar || !overlay) return;
-      sidebar.classList.toggle("active");
-      overlay.classList.toggle("active");
-    }
-
-    function closeSidebar() {
-      const sidebar = document.getElementById("sidebar");
-      const overlay = document.getElementById("sidebar-overlay");
-      if (!sidebar || !overlay) return;
-      sidebar.classList.remove("active");
-      overlay.classList.remove("active");
+      if (page === "dashboard") loadDashboardData();
+      if (page === "recent-sales") loadRecentSales();
+      if (page === "sales-history") loadSalesHistory();
+      if (page === "profit-tracker") loadProfitData("7days");
     }
 
     function updateDateDisplay() {
       const dateObj = new Date(currentDate);
-      const formattedDate = dateObj.toLocaleDateString("en-IN", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+      const formatted = dateObj.toLocaleDateString("en-IN", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
       const el = document.getElementById("date-display");
-      if (el) el.textContent = formattedDate;
+      if (el) el.textContent = formatted;
     }
 
-    // ===== STORAGE HELPERS =====
-    function getLocalStorageKey() {
-      const u = auth.currentUser;
-      return u ? `${SALES_DATA_KEY}_${u.uid}` : SALES_DATA_KEY;
-    }
-
-    function saveToLocalStorage() {
-      try {
-        localStorage.setItem(getLocalStorageKey(), JSON.stringify(salesData));
-      } catch (e) {
-        console.error("LocalStorage save failed:", e);
-      }
-    }
-
-    function loadFromLocalStorage() {
-      try {
-        const raw = localStorage.getItem(getLocalStorageKey());
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        return parsed.sales || [];
-      } catch (e) {
-        console.error("LocalStorage load failed:", e);
-        return [];
-      }
-    }
-
-    // ===== AUTH / USERS =====
+    /* ==========================
+        AUTH
+    =========================== */
     async function registerUser(username, email, phone, password) {
       try {
-        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
-        const user = userCredential.user;
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        const user = cred.user;
 
         await db.collection("users").doc(user.uid).set({
-          username,
-          email,
-          phone,
-          uid: user.uid,
-          createdAt: new Date().toISOString(),
+          username, email, phone, uid: user.uid,
+          createdAt: new Date().toISOString()
         });
 
-        return { success: true, message: "User registered successfully" };
-      } catch (error) {
-        console.error("Registration error:", error);
-        let msg = "Registration failed. ";
-        if (error.code === "auth/email-already-in-use") msg += "Email already exists.";
-        else if (error.code === "auth/weak-password") msg += "Password is too weak.";
-        else msg += error.message;
+        // IMPORTANT: we signout immediately so user stays on login page
+        await auth.signOut();
+
+        return { success: true, message: "Account created! Please login." };
+      } catch (e) {
+        let msg = e.message;
+        if (e.code === "auth/email-already-in-use") msg = "Email already exists.";
+        if (e.code === "auth/weak-password") msg = "Password should be at least 6 chars.";
         return { success: false, message: msg };
       }
     }
 
-    async function authenticateUser(email, password) {
+    async function loginUser(email, password) {
       try {
-        const userCredential = await auth.signInWithEmailAndPassword(email, password);
-        const user = userCredential.user;
-
-        const userDoc = await db.collection("users").doc(user.uid).get();
-        const userData = userDoc.data();
-
-        return { success: true, user: userData };
-      } catch (error) {
-        console.error("Login error:", error);
-        return { success: false, message: error.message };
+        await auth.signInWithEmailAndPassword(email, password);
+        return { success: true };
+      } catch (e) {
+        return { success: false, message: e.message };
       }
     }
 
-    // ===== SALES =====
-    async function saveSaleToFirebase(sale) {
-      try {
-        const user = auth.currentUser;
-        if (!user) return;
-
-        const docRef = await db.collection("sales").add({
-          ...sale,
-          userId: user.uid,
-          createdAt: new Date().toISOString(),
-          firebaseTimestamp: firebase.firestore.FieldValue.serverTimestamp(),
-        });
-
-        return docRef.id;
-      } catch (error) {
-        console.error("Error saving sale to Firebase:", error);
-        saveToLocalStorage();
-      }
+    function handleLogout() {
+      auth.signOut().then(() => {
+        salesData = { sales: [], dailySummary: {} };
+        currentDate = new Date().toISOString().split("T")[0];
+        showPage("login");
+      });
     }
 
-    async function loadSalesFromFirebase() {
-      try {
-        const user = auth.currentUser;
-        if (!user) return [];
+    /* ==========================
+        SALES FIRESTORE (SYNC FIX)
+    =========================== */
 
-        const snap = await db
-          .collection("sales")
-          .where("userId", "==", user.uid)
-          .orderBy("createdAt", "desc")
-          .get();
+    // CREATE sale
+    async function saveSaleToFirestore(sale) {
+      const user = auth.currentUser;
+      if (!user) return null;
 
-        const sales = [];
-        snap.forEach((doc) => {
-          const data = doc.data();
-          sales.push({
-            id: doc.id,
-            ...data,
-            date: data.date || (data.createdAt ? data.createdAt.split("T")[0] : currentDate),
-          });
-        });
+      const docRef = await db.collection("sales").add({
+        userId: user.uid,
+        amount: Number(sale.amount),
+        paymentMethod: sale.paymentMethod,
+        date: sale.date,
+        timestamp: sale.timestamp,
+        createdAt: new Date().toISOString(),
+        serverTS: firebase.firestore.FieldValue.serverTimestamp()
+      });
 
-        return sales;
-      } catch (error) {
-        console.error("Error loading sales from Firebase:", error);
-        return loadFromLocalStorage();
-      }
+      return docRef.id;
     }
 
-    function updateDailySummary(sale) {
-      if (!salesData.dailySummary[sale.date]) {
-        salesData.dailySummary[sale.date] = {
-          totalCash: 0,
-          totalDigital: 0,
-          totalSales: 0,
-          transactionCount: 0,
-        };
-      }
+    // READ sales (NO ORDERBY to avoid index headache)
+    async function loadSalesFromFirestore() {
+      const user = auth.currentUser;
+      if (!user) return [];
 
-      if (sale.paymentMethod === "cash") salesData.dailySummary[sale.date].totalCash += sale.amount;
-      else salesData.dailySummary[sale.date].totalDigital += sale.amount;
+      const snap = await db.collection("sales")
+        .where("userId", "==", user.uid)
+        .get();
 
-      salesData.dailySummary[sale.date].totalSales += sale.amount;
-      salesData.dailySummary[sale.date].transactionCount += 1;
+      const sales = [];
+      snap.forEach(doc => {
+        sales.push({ docId: doc.id, ...doc.data() });
+      });
+
+      // Sort latest first
+      sales.sort((a,b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      return sales;
+    }
+
+    // UPDATE sale
+    async function updateSaleInFirestore(docId, updates) {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      await db.collection("sales").doc(docId).update({
+        ...updates,
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    // DELETE sale
+    async function deleteSaleFromFirestore(docId) {
+      const user = auth.currentUser;
+      if (!user) return;
+      await db.collection("sales").doc(docId).delete();
     }
 
     function recalculateDailySummary() {
       salesData.dailySummary = {};
-      salesData.sales.forEach((sale) => updateDailySummary(sale));
+      salesData.sales.forEach(sale => {
+        if (!salesData.dailySummary[sale.date]) {
+          salesData.dailySummary[sale.date] = { totalCash:0, totalDigital:0, totalSales:0, transactionCount:0 };
+        }
+        if (sale.paymentMethod === "cash") salesData.dailySummary[sale.date].totalCash += Number(sale.amount || 0);
+        else salesData.dailySummary[sale.date].totalDigital += Number(sale.amount || 0);
+
+        salesData.dailySummary[sale.date].totalSales += Number(sale.amount || 0);
+        salesData.dailySummary[sale.date].transactionCount += 1;
+      });
     }
 
-    async function registerSale(paymentMethod) {
-      const amountInput = document.getElementById("amount-input");
-      const amount = parseFloat(amountInput.value);
+    async function registerSale(method) {
+      const input = document.getElementById("amount-input");
+      const amount = Number(input.value);
 
       if (!amount || amount <= 0) {
-        showNotification(translate("invalidAmount"));
-        amountInput.focus();
+        showNotification("Enter valid amount");
+        input.focus();
         return;
       }
 
       const sale = {
-        date: currentDate,
         amount,
-        paymentMethod,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        paymentMethod: method,
+        date: currentDate,
+        timestamp: new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" })
       };
 
-      const firebaseId = await saveSaleToFirebase(sale);
+      const docId = await saveSaleToFirestore(sale);
+      if (!docId) return;
 
-      // keep local view updated
-      salesData.sales.unshift({
-        id: firebaseId || String(Date.now()),
-        ...sale
-      });
+      showNotification("Saved ✅");
 
-      recalculateDailySummary();
-      saveToLocalStorage();
-
-      await loadDashboardData();
-
-      amountInput.value = "";
-      amountInput.focus();
+      input.value = "";
+      input.focus();
 
       const activeBtn = document.querySelector(".payment-btn.active");
-      if (activeBtn) {
-        const tick = activeBtn.querySelector(".tick-animation");
-        if (tick) {
-          tick.classList.add("active");
-          setTimeout(() => tick.classList.remove("active"), 800);
-        }
+      const tick = activeBtn?.querySelector(".tick-animation");
+      if (tick) {
+        tick.classList.add("active");
+        setTimeout(()=>tick.classList.remove("active"), 600);
       }
-    }
 
-    // ✅ NEW: Delete Sale
-    async function deleteSale(saleFirebaseId) {
-      try {
-        const user = auth.currentUser;
-        if (!user) return;
-
-        if (!confirm("Delete this sale?")) return;
-
-        await db.collection("sales").doc(saleFirebaseId).delete();
-        showNotification("✅ Sale deleted");
-        await loadDashboardData();
-      } catch (e) {
-        console.error("Delete sale error:", e);
-        showNotification("❌ Failed to delete sale");
-      }
-    }
-
-    // ✅ NEW: Edit Sale
-    async function editSale(saleFirebaseId, oldAmount) {
-      try {
-        const user = auth.currentUser;
-        if (!user) return;
-
-        const newAmountStr = prompt("Enter new amount:", String(oldAmount));
-        if (newAmountStr === null) return;
-
-        const newAmount = parseFloat(newAmountStr);
-        if (!newAmount || newAmount <= 0) {
-          showNotification("❌ Invalid amount");
-          return;
-        }
-
-        await db.collection("sales").doc(saleFirebaseId).update({
-          amount: newAmount,
-          updatedAt: new Date().toISOString(),
-        });
-
-        showNotification("✅ Sale updated");
-        await loadDashboardData();
-      } catch (e) {
-        console.error("Edit sale error:", e);
-        showNotification("❌ Failed to edit sale");
-      }
+      // Reload from firestore for perfect sync
+      await loadDashboardData();
     }
 
     async function loadDashboardData() {
-      const firebaseSales = await loadSalesFromFirebase();
-      salesData.sales = firebaseSales;
+      const sales = await loadSalesFromFirestore();
+      salesData.sales = sales;
       recalculateDailySummary();
 
-      const summary = salesData.dailySummary[currentDate] || {
-        totalCash: 0,
-        totalDigital: 0,
-        totalSales: 0,
-        transactionCount: 0,
-      };
+      const summary = salesData.dailySummary[currentDate] || { totalCash:0, totalDigital:0, totalSales:0, transactionCount:0 };
 
-      const setText = (id, txt) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = txt;
-      };
-
-      setText("cash-total", "₹" + summary.totalCash.toFixed(2));
-      setText("digital-total", "₹" + summary.totalDigital.toFixed(2));
-      setText("total-sales", "₹" + summary.totalSales.toFixed(2));
-      setText("transactions-count", summary.transactionCount);
+      document.getElementById("cash-total").textContent = "₹" + summary.totalCash.toFixed(2);
+      document.getElementById("digital-total").textContent = "₹" + summary.totalDigital.toFixed(2);
+      document.getElementById("total-sales").textContent = "₹" + summary.totalSales.toFixed(2);
+      document.getElementById("transactions-count").textContent = summary.transactionCount;
 
       updateDateDisplay();
       loadDashboardRecentSales();
-      loadRecentSales();
+    }
+
+    function renderSaleItemHTML(sale, showActions = false) {
+      const methodIcon = sale.paymentMethod === "cash"
+        ? '<i class="fas fa-money-bill-wave"></i>'
+        : '<i class="fas fa-mobile-alt"></i>';
+
+      const methodText = (sale.paymentMethod || "").charAt(0).toUpperCase() + (sale.paymentMethod || "").slice(1);
+
+      return `
+        <div class="sale-item">
+          <div style="min-width:160px;">
+            <div class="sale-amount">₹${Number(sale.amount || 0).toFixed(2)}</div>
+            <div class="sale-time">${sale.timestamp || ""}</div>
+          </div>
+
+          <div class="sale-method ${sale.paymentMethod}">
+            ${methodIcon} ${methodText}
+          </div>
+
+          ${showActions ? `
+            <div class="sale-actions">
+              <button class="mini-btn edit-btn" onclick="editSalePrompt('${sale.docId}')">
+                <i class="fas fa-pen"></i> Edit
+              </button>
+              <button class="mini-btn delete-btn" onclick="deleteSalePrompt('${sale.docId}')">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
     }
 
     function loadDashboardRecentSales() {
       const list = document.getElementById("dashboard-sales-list");
       if (!list) return;
 
-      const todaySales = salesData.sales
-        .filter((s) => s.date === currentDate)
-        .slice(0, 3);
+      const todaySales = salesData.sales.filter(s => s.date === currentDate).slice(0,3);
 
       if (todaySales.length === 0) {
         list.innerHTML = `
@@ -1890,32 +1348,18 @@
         return;
       }
 
-      list.innerHTML = "";
-      todaySales.forEach((sale) => {
-        const item = document.createElement("div");
-        item.className = "sale-item";
-        item.innerHTML = `
-          <div>
-            <div class="sale-amount">₹${Number(sale.amount).toFixed(2)}</div>
-            <div class="sale-time">${sale.timestamp || ""}</div>
-          </div>
-          <div class="sale-method ${sale.paymentMethod}">
-            ${sale.paymentMethod === "cash"
-              ? '<i class="fas fa-money-bill-wave"></i>'
-              : '<i class="fas fa-mobile-alt"></i>'}
-            ${(sale.paymentMethod || "").charAt(0).toUpperCase() + (sale.paymentMethod || "").slice(1)}
-          </div>
-        `;
-        list.appendChild(item);
-      });
+      list.innerHTML = todaySales.map(s => renderSaleItemHTML(s, false)).join("");
     }
 
-    function loadRecentSales() {
+    async function loadRecentSales() {
       const list = document.getElementById("sales-list");
       if (!list) return;
 
-      const todaySales = salesData.sales
-        .filter((s) => s.date === currentDate);
+      // Always reload from firestore to sync device-wise
+      salesData.sales = await loadSalesFromFirestore();
+      recalculateDailySummary();
+
+      const todaySales = salesData.sales.filter(s => s.date === currentDate);
 
       if (todaySales.length === 0) {
         list.innerHTML = `
@@ -1928,199 +1372,214 @@
         return;
       }
 
-      list.innerHTML = "";
-      todaySales.forEach((sale) => {
-        const item = document.createElement("div");
-        item.className = "sale-item";
+      list.innerHTML = todaySales.map(s => renderSaleItemHTML(s, true)).join("");
+    }
 
-        item.innerHTML = `
-          <div>
-            <div class="sale-amount">₹${Number(sale.amount).toFixed(2)}</div>
-            <div class="sale-time">${sale.timestamp || ""}</div>
-          </div>
+    async function deleteSalePrompt(docId) {
+      const ok = confirm("Delete this sale?");
+      if (!ok) return;
 
-          <div style="display:flex; gap:12px; align-items:center;">
-            <div class="sale-method ${sale.paymentMethod}">
-              ${sale.paymentMethod === "cash"
-                ? '<i class="fas fa-money-bill-wave"></i>'
-                : '<i class="fas fa-mobile-alt"></i>'}
-              ${(sale.paymentMethod || "").charAt(0).toUpperCase() + (sale.paymentMethod || "").slice(1)}
-            </div>
+      await deleteSaleFromFirestore(docId);
+      showNotification("Deleted ✅");
+      await loadDashboardData();
+      await loadRecentSales();
+    }
 
-            <div class="sale-actions">
-              <button class="action-btn edit-btn" onclick="editSale('${sale.id}', ${sale.amount})">
-                <i class="fas fa-pen"></i>
-              </button>
-              <button class="action-btn delete-btn" onclick="deleteSale('${sale.id}')">
-                <i class="fas fa-trash"></i>
-              </button>
-            </div>
-          </div>
-        `;
-        list.appendChild(item);
+    async function editSalePrompt(docId) {
+      const sale = salesData.sales.find(s => s.docId === docId);
+      if (!sale) return;
+
+      const newAmount = prompt("Enter new amount:", sale.amount);
+      if (newAmount === null) return;
+
+      const amt = Number(newAmount);
+      if (!amt || amt <= 0) {
+        showNotification("Invalid amount");
+        return;
+      }
+
+      const newMethod = prompt("Payment method: cash/digital", sale.paymentMethod);
+      if (newMethod === null) return;
+
+      const method = String(newMethod).toLowerCase().trim();
+      if (!(method === "cash" || method === "digital")) {
+        showNotification("Method must be cash or digital");
+        return;
+      }
+
+      await updateSaleInFirestore(docId, {
+        amount: amt,
+        paymentMethod: method
+      });
+
+      showNotification("Updated ✅");
+      await loadDashboardData();
+      await loadRecentSales();
+    }
+
+    /* ==========================
+        EXPORTS (ALL + MONTHLY)
+    =========================== */
+    function getMonthlySales() {
+      const now = new Date(currentDate);
+      const month = now.getMonth();
+      const year = now.getFullYear();
+
+      return salesData.sales.filter(s => {
+        const d = new Date(s.date);
+        return d.getMonth() === month && d.getFullYear() === year;
       });
     }
 
-    // ===== EXPORT =====
-    function downloadCSV() {
-      let csvContent = "Date,Time,Amount,Payment Method\n";
-
-      salesData.sales.forEach((sale) => {
-        const saleDate = new Date(sale.date).toLocaleDateString("en-IN");
-        csvContent += `${saleDate},${sale.timestamp || ""},${sale.amount},${sale.paymentMethod}\n`;
+    function downloadCSV(salesArray, filename) {
+      let csv = "Date,Time,Amount,Payment Method\n";
+      salesArray.forEach(s => {
+        const d = new Date(s.date).toLocaleDateString("en-IN");
+        csv += `${d},${s.timestamp || ""},${Number(s.amount || 0)},${s.paymentMethod}\n`;
       });
 
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.setAttribute("href", url);
-      link.setAttribute("download", `vyapaarsaathi-sales-${new Date().toISOString().split("T")[0]}.csv`);
-      link.style.visibility = "hidden";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      showNotification(translate("exportSuccess"));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showNotification("CSV downloaded ✅");
     }
 
-    // ✅ UPDATED: Monthly PDF report
-    function downloadPDF() {
+    function downloadPDF(salesArray, filename, titleText) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFontSize(14);
+      doc.text(titleText, 14, 15);
+
+      doc.setFontSize(10);
+      let y = 25;
+
+      doc.text("Date", 14, y);
+      doc.text("Time", 55, y);
+      doc.text("Amount", 95, y);
+      doc.text("Method", 140, y);
+
+      y += 8;
+
+      salesArray.forEach((s) => {
+        const d = new Date(s.date).toLocaleDateString("en-IN");
+        doc.text(String(d), 14, y);
+        doc.text(String(s.timestamp || ""), 55, y);
+        doc.text("₹" + Number(s.amount || 0).toFixed(2), 95, y);
+        doc.text(String(s.paymentMethod || ""), 140, y);
+        y += 7;
+
+        if (y > 280) {
+          doc.addPage();
+          y = 20;
+        }
+      });
+
+      doc.save(filename);
+      showNotification("PDF downloaded ✅");
+    }
+
+    /* ==========================
+        PROFIT TRACKER (REAL INPUT)
+    =========================== */
+    function getProfitConfig() {
+      const raw = localStorage.getItem(PROFIT_CONFIG_KEY);
+      if (!raw) return { profitPercent: 70, expensePercent: 30 };
       try {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF();
-
-        const now = new Date();
-        const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-        const monthStartStr = monthStart.toISOString().split("T")[0];
-        const todayStr = now.toISOString().split("T")[0];
-
-        const monthSales = salesData.sales.filter(
-          (s) => s.date >= monthStartStr && s.date <= todayStr
-        );
-
-        let total = 0;
-        let cash = 0;
-        let digital = 0;
-
-        monthSales.forEach((s) => {
-          total += Number(s.amount || 0);
-          if (s.paymentMethod === "cash") cash += Number(s.amount || 0);
-          else digital += Number(s.amount || 0);
-        });
-
-        doc.setFontSize(16);
-        doc.text("VYAPAAR-SAATHI - Monthly Report", 14, 15);
-
-        doc.setFontSize(11);
-        doc.text(`Month: ${now.toLocaleString("en-IN", { month: "long", year: "numeric" })}`, 14, 25);
-
-        doc.text(`Total Sales: ₹${total.toFixed(2)}`, 14, 35);
-        doc.text(`Cash: ₹${cash.toFixed(2)}`, 14, 42);
-        doc.text(`Digital: ₹${digital.toFixed(2)}`, 14, 49);
-        doc.text(`Transactions: ${monthSales.length}`, 14, 56);
-
-        let y = 70;
-        doc.setFontSize(10);
-        doc.text("Date", 14, y);
-        doc.text("Time", 50, y);
-        doc.text("Amount", 90, y);
-        doc.text("Method", 140, y);
-        y += 8;
-
-        monthSales.slice(0, 60).forEach((sale) => {
-          const d = new Date(sale.date).toLocaleDateString("en-IN");
-          doc.text(String(d), 14, y);
-          doc.text(String(sale.timestamp || ""), 50, y);
-          doc.text("₹" + Number(sale.amount).toFixed(2), 90, y);
-          doc.text(String(sale.paymentMethod || ""), 140, y);
-          y += 7;
-
-          if (y > 280) {
-            doc.addPage();
-            y = 20;
-          }
-        });
-
-        doc.save(`vyapaarsaathi-monthly-report-${todayStr}.pdf`);
-        showNotification("✅ Monthly PDF downloaded");
-      } catch (e) {
-        console.error("PDF error:", e);
-        showNotification("❌ PDF export failed");
+        const parsed = JSON.parse(raw);
+        return {
+          profitPercent: Number(parsed.profitPercent ?? 70),
+          expensePercent: Number(parsed.expensePercent ?? 30)
+        };
+      } catch {
+        return { profitPercent: 70, expensePercent: 30 };
       }
     }
 
-    // ===== PROFIT TRACKER =====
-    async function loadProfitData(timeRange = "7days") {
-      try {
-        const user = auth.currentUser;
-        if (!user) return;
+    function saveProfitConfig() {
+      const profitP = Number(document.getElementById("profitPercent").value);
+      const expenseP = Number(document.getElementById("expensePercent").value);
 
-        const endDate = new Date();
-        let startDate = new Date();
-
-        if (timeRange === "7days") startDate.setDate(startDate.getDate() - 7);
-        else startDate.setDate(1);
-
-        const startStr = startDate.toISOString().split("T")[0];
-        const endStr = endDate.toISOString().split("T")[0];
-
-        const snap = await db
-          .collection("sales")
-          .where("userId", "==", user.uid)
-          .where("date", ">=", startStr)
-          .where("date", "<=", endStr)
-          .get();
-
-        let total = 0;
-        const byDay = {};
-
-        snap.forEach((doc) => {
-          const s = doc.data();
-          total += Number(s.amount || 0);
-
-          if (!byDay[s.date]) byDay[s.date] = { sales: 0 };
-          byDay[s.date].sales += Number(s.amount || 0);
-        });
-
-        const margin = getProfitMargin();
-        const profit = total * (margin / 100);
-        const loss = total - profit;
-
-        document.getElementById("profit-amount").textContent = "₹" + profit.toFixed(2);
-        document.getElementById("loss-amount").textContent = "₹" + loss.toFixed(2);
-
-        const periodText = timeRange === "7days" ? translate("last7Days") : translate("thisMonth");
-        document.getElementById("profit-period").textContent = periodText;
-        document.getElementById("loss-period").textContent = periodText;
-
-        document.getElementById("profit-7days").classList.toggle("active", timeRange === "7days");
-        document.getElementById("profit-month").classList.toggle("active", timeRange === "month");
-
-        updateProfitChart(byDay);
-      } catch (e) {
-        console.error("Profit load error:", e);
+      if (profitP < 0 || expenseP < 0 || profitP > 100 || expenseP > 100) {
+        showNotification("Percent must be 0-100");
+        return;
       }
+      if ((profitP + expenseP) !== 100) {
+        showNotification("Profit% + Expense% must be 100");
+        return;
+      }
+
+      localStorage.setItem(PROFIT_CONFIG_KEY, JSON.stringify({
+        profitPercent: profitP,
+        expensePercent: expenseP
+      }));
+
+      showNotification("Profit settings saved ✅");
+      loadProfitData("7days");
     }
 
-    function updateProfitChart(byDay) {
+    async function loadProfitData(range="7days") {
+      salesData.sales = await loadSalesFromFirestore();
+      const config = getProfitConfig();
+
+      const end = new Date();
+      let start = new Date();
+      if (range === "7days") start.setDate(start.getDate() - 7);
+      else start.setDate(1);
+
+      const startStr = start.toISOString().split("T")[0];
+      const endStr = end.toISOString().split("T")[0];
+
+      const filtered = salesData.sales.filter(s => s.date >= startStr && s.date <= endStr);
+
+      let totalSales = 0;
+      const byDay = {};
+
+      filtered.forEach(s => {
+        totalSales += Number(s.amount || 0);
+        if (!byDay[s.date]) byDay[s.date] = 0;
+        byDay[s.date] += Number(s.amount || 0);
+      });
+
+      const profit = totalSales * (config.profitPercent / 100);
+      const expense = totalSales * (config.expensePercent / 100);
+
+      document.getElementById("profit-amount").textContent = "₹" + profit.toFixed(2);
+      document.getElementById("loss-amount").textContent = "₹" + expense.toFixed(2);
+
+      const label = range === "7days" ? "Last 7 Days" : "This Month";
+      document.getElementById("profit-period").textContent = label;
+      document.getElementById("loss-period").textContent = label;
+
+      document.getElementById("profit-7days").classList.toggle("active", range === "7days");
+      document.getElementById("profit-month").classList.toggle("active", range === "month");
+
+      updateProfitChart(byDay, config);
+    }
+
+    function updateProfitChart(byDay, config) {
       const canvas = document.getElementById("profitChart");
       if (!canvas) return;
 
       const dates = Object.keys(byDay).sort();
-      const margin = getProfitMargin();
-      const profits = dates.map((d) => byDay[d].sales * (margin / 100));
-      const losses = dates.map((d) => byDay[d].sales - (byDay[d].sales * (margin / 100)));
+      const profitArr = dates.map(d => byDay[d] * (config.profitPercent/100));
+      const expenseArr = dates.map(d => byDay[d] * (config.expensePercent/100));
 
       if (profitChart) profitChart.destroy();
 
       profitChart = new Chart(canvas, {
         type: "bar",
         data: {
-          labels: dates.map((d) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short" })),
+          labels: dates.map(d => new Date(d).toLocaleDateString("en-IN", { day:"numeric", month:"short" })),
           datasets: [
-            { label: translate("profit"), data: profits, backgroundColor: "#28a745" },
-            { label: translate("loss"), data: losses, backgroundColor: "#e74c3c" },
-          ],
+            { label: "Profit", data: profitArr, backgroundColor: "#28a745" },
+            { label: "Expense", data: expenseArr, backgroundColor: "#e74c3c" }
+          ]
         },
         options: {
           responsive: true,
@@ -2128,149 +1587,106 @@
           scales: {
             y: {
               beginAtZero: true,
-              ticks: {
-                callback: (v) => "₹" + v,
-              },
-            },
-          },
-        },
+              ticks: { callback: (v) => "₹" + v }
+            }
+          }
+        }
       });
     }
 
-    // ===== SALES HISTORY =====
-    function loadSalesHistory() {
-      const periods = [
-        { key: "7days", days: 7, totalEl: "7days-total", avgEl: "7days-avg", listEl: "7days-list" },
-        { key: "30days", days: 30, totalEl: "30days-total", avgEl: "30days-avg", listEl: "30days-list" },
-      ];
+    function fillProfitInputsFromStorage() {
+      const cfg = getProfitConfig();
+      document.getElementById("profitPercent").value = cfg.profitPercent;
+      document.getElementById("expensePercent").value = cfg.expensePercent;
+    }
 
+    /* ==========================
+        SALES HISTORY
+    =========================== */
+    function loadSalesHistory() {
       const today = new Date();
-      periods.forEach((p) => {
+      const buildPeriod = (days) => {
         const start = new Date();
-        start.setDate(today.getDate() - p.days + 1);
+        start.setDate(today.getDate() - (days - 1));
         const startStr = start.toISOString().split("T")[0];
         const endStr = today.toISOString().split("T")[0];
 
-        const filtered = salesData.sales.filter((s) => s.date >= startStr && s.date <= endStr);
+        const filtered = salesData.sales.filter(s => s.date >= startStr && s.date <= endStr);
 
+        const totalsByDay = {};
         let total = 0;
-        const dayTotals = {};
 
-        filtered.forEach((s) => {
-          total += Number(s.amount || 0);
-          if (!dayTotals[s.date]) dayTotals[s.date] = 0;
-          dayTotals[s.date] += Number(s.amount || 0);
+        filtered.forEach(s => {
+          total += Number(s.amount||0);
+          totalsByDay[s.date] = (totalsByDay[s.date] || 0) + Number(s.amount||0);
         });
 
-        const avg = p.days ? total / p.days : 0;
-
-        const totalNode = document.getElementById(p.totalEl);
-        const avgNode = document.getElementById(p.avgEl);
-        const listNode = document.getElementById(p.listEl);
-
-        if (totalNode) totalNode.textContent = "₹" + total.toFixed(2);
-        if (avgNode) avgNode.textContent = "₹" + avg.toFixed(2);
-
-        if (listNode) {
-          const dates = Object.keys(dayTotals).sort((a, b) => (a > b ? -1 : 1));
-          if (dates.length === 0) {
-            listNode.innerHTML = `<div class="empty-state"><p>No data</p></div>`;
-          } else {
-            listNode.innerHTML = "";
-            dates.forEach((d) => {
-              const div = document.createElement("div");
-              div.className = "history-item";
-              div.innerHTML = `
-                <div>${new Date(d).toLocaleDateString("en-IN")}</div>
-                <div><b>₹${dayTotals[d].toFixed(2)}</b></div>
-              `;
-              listNode.appendChild(div);
-            });
-          }
-        }
-      });
-
-      // Month tab
-      const monthStart = new Date();
-      monthStart.setDate(1);
-      const monthStr = monthStart.toISOString().split("T")[0];
-      const todayStr = today.toISOString().split("T")[0];
-
-      const monthSales = salesData.sales.filter((s) => s.date >= monthStr && s.date <= todayStr);
-
-      const totalsByDay = {};
-      let monthTotal = 0;
-
-      monthSales.forEach((s) => {
-        monthTotal += Number(s.amount || 0);
-        if (!totalsByDay[s.date]) totalsByDay[s.date] = 0;
-        totalsByDay[s.date] += Number(s.amount || 0);
-      });
-
-      const monthTotalEl = document.getElementById("month-total");
-      const monthDaysEl = document.getElementById("month-days");
-      const monthListEl = document.getElementById("month-list");
-
-      if (monthTotalEl) monthTotalEl.textContent = "₹" + monthTotal.toFixed(2);
-      if (monthDaysEl) monthDaysEl.textContent = Object.keys(totalsByDay).length;
-
-      if (monthListEl) {
-        const dates = Object.keys(totalsByDay).sort((a, b) => (a > b ? -1 : 1));
-        if (dates.length === 0) {
-          monthListEl.innerHTML = `<div class="empty-state"><p>No data</p></div>`;
-        } else {
-          monthListEl.innerHTML = "";
-          dates.forEach((d) => {
-            const div = document.createElement("div");
-            div.className = "history-item";
-            div.innerHTML = `
-              <div>${new Date(d).toLocaleDateString("en-IN")}</div>
-              <div><b>₹${totalsByDay[d].toFixed(2)}</b></div>
-            `;
-            monthListEl.appendChild(div);
-          });
-        }
-      }
-    }
-
-    // ===== LOGOUT =====
-    function handleLogout() {
-      auth.signOut().then(() => {
-        localStorage.removeItem(CURRENT_USER_KEY);
-        salesData = { sales: [], dailySummary: {} };
-        currentDate = new Date().toISOString().split("T")[0];
-
-        showPage("login");
-
-        document.getElementById("login-form").reset();
-        document.getElementById("signup-form").reset();
-        document.getElementById("login-error").style.display = "none";
-        document.getElementById("signup-error").style.display = "none";
-        document.getElementById("signup-success").style.display = "none";
-      });
-    }
-
-    // ===== UI EVENTS =====
-    function setupPasswordToggle() {
-      const bindToggle = (toggleId, inputId) => {
-        const toggle = document.getElementById(toggleId);
-        const input = document.getElementById(inputId);
-        if (!toggle || !input) return;
-
-        toggle.addEventListener("click", () => {
-          if (input.type === "password") {
-            input.type = "text";
-            toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
-          } else {
-            input.type = "password";
-            toggle.innerHTML = '<i class="fas fa-eye"></i>';
-          }
-        });
+        return { total, totalsByDay, avg: total/days };
       };
 
-      bindToggle("login-password-toggle", "login-password");
-      bindToggle("signup-password-toggle", "signup-password");
-      bindToggle("signup-confirm-password-toggle", "signup-confirm-password");
+      const p7 = buildPeriod(7);
+      document.getElementById("7days-total").textContent = "₹" + p7.total.toFixed(2);
+      document.getElementById("7days-avg").textContent = "₹" + p7.avg.toFixed(2);
+      renderHistoryList("7days-list", p7.totalsByDay);
+
+      const p30 = buildPeriod(30);
+      document.getElementById("30days-total").textContent = "₹" + p30.total.toFixed(2);
+      document.getElementById("30days-avg").textContent = "₹" + p30.avg.toFixed(2);
+      renderHistoryList("30days-list", p30.totalsByDay);
+
+      // month
+      const monthStart = new Date();
+      monthStart.setDate(1);
+      const ms = monthStart.toISOString().split("T")[0];
+      const ts = today.toISOString().split("T")[0];
+
+      const monthSales = salesData.sales.filter(s => s.date >= ms && s.date <= ts);
+      const totalsByDay = {};
+      let mTotal = 0;
+
+      monthSales.forEach(s => {
+        mTotal += Number(s.amount||0);
+        totalsByDay[s.date] = (totalsByDay[s.date] || 0) + Number(s.amount||0);
+      });
+
+      document.getElementById("month-total").textContent = "₹" + mTotal.toFixed(2);
+      document.getElementById("month-days").textContent = Object.keys(totalsByDay).length;
+      renderHistoryList("month-list", totalsByDay);
+    }
+
+    function renderHistoryList(elId, totalsByDay) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+
+      const dates = Object.keys(totalsByDay).sort((a,b)=> b.localeCompare(a));
+      if (dates.length === 0) {
+        el.innerHTML = `<div class="empty-state"><p>No data</p></div>`;
+        return;
+      }
+      el.innerHTML = dates.map(d => `
+        <div class="history-item">
+          <div>${new Date(d).toLocaleDateString("en-IN")}</div>
+          <div><b>₹${totalsByDay[d].toFixed(2)}</b></div>
+        </div>
+      `).join("");
+    }
+
+    /* ==========================
+        INIT / EVENTS
+    =========================== */
+    function setupPasswordToggles() {
+      const bind = (toggleId, inputId) => {
+        const t = document.getElementById(toggleId);
+        const i = document.getElementById(inputId);
+        if (!t || !i) return;
+        t.addEventListener("click", () => {
+          if (i.type === "password") { i.type = "text"; t.innerHTML = '<i class="fas fa-eye-slash"></i>'; }
+          else { i.type = "password"; t.innerHTML = '<i class="fas fa-eye"></i>'; }
+        });
+      };
+      bind("login-password-toggle","login-password");
+      bind("signup-password-toggle","signup-password");
+      bind("signup-confirm-password-toggle","signup-confirm-password");
     }
 
     function setupAuthTabs() {
@@ -2284,13 +1700,12 @@
 
       const updateSwitch = () => {
         if (loginTab.classList.contains("active")) {
-          switchText.setAttribute("data-i18n", "dontHaveAccount");
-          switchLink.setAttribute("data-i18n", "signup");
+          switchText.textContent = translate("dontHaveAccount");
+          switchLink.textContent = translate("signup");
         } else {
-          switchText.setAttribute("data-i18n", "alreadyHaveAccount");
-          switchLink.setAttribute("data-i18n", "login");
+          switchText.textContent = translate("alreadyHaveAccount");
+          switchLink.textContent = translate("login");
         }
-        updateUIText();
       };
 
       loginTab.addEventListener("click", () => {
@@ -2315,39 +1730,35 @@
         if (loginTab.classList.contains("active")) signupTab.click();
         else loginTab.click();
       });
+
+      updateSwitch();
     }
 
     function setupLoginForm() {
       document.getElementById("login-form").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const email = document.getElementById("login-username").value.trim();
+        const password = document.getElementById("login-password").value;
+        const err = document.getElementById("login-error");
+        err.style.display = "none";
 
         const btn = document.querySelector("#login-form .auth-btn");
         const original = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
 
-        const email = document.getElementById("login-username").value.trim();
-        const password = document.getElementById("login-password").value;
-        const err = document.getElementById("login-error");
+        const res = await loginUser(email,password);
 
-        err.style.display = "none";
-
-        try {
-          const res = await authenticateUser(email, password);
-          if (res.success) {
-            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(res.user || {}));
-            showPage("dashboard");
-          } else {
-            err.textContent = res.message || "Login failed";
-            err.style.display = "block";
-          }
-        } catch (ex) {
-          err.textContent = "Login failed. Please try again.";
+        if (res.success) {
+          showPage("dashboard");
+          await loadDashboardData();
+        } else {
+          err.textContent = res.message || "Login failed";
           err.style.display = "block";
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = original;
         }
+
+        btn.disabled = false;
+        btn.innerHTML = original;
       });
     }
 
@@ -2355,169 +1766,69 @@
       document.getElementById("signup-form").addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        const btn = document.querySelector("#signup-form .auth-btn");
-        const original = btn.innerHTML;
-
         const username = document.getElementById("signup-username").value.trim();
         const email = document.getElementById("signup-email").value.trim();
         const phone = document.getElementById("signup-phone").value.trim();
         const password = document.getElementById("signup-password").value;
-        const confirmPassword = document.getElementById("signup-confirm-password").value;
+        const confirm = document.getElementById("signup-confirm-password").value;
 
         const err = document.getElementById("signup-error");
-        const success = document.getElementById("signup-success");
-
+        const ok = document.getElementById("signup-success");
         err.style.display = "none";
-        success.style.display = "none";
+        ok.style.display = "none";
 
-        if (password !== confirmPassword) {
+        if (password !== confirm) {
           err.textContent = "Passwords don't match";
           err.style.display = "block";
           return;
         }
         if (password.length < 6) {
-          err.textContent = "Password must be at least 6 characters long";
+          err.textContent = "Password must be at least 6 characters";
           err.style.display = "block";
           return;
         }
 
+        const btn = document.querySelector("#signup-form .auth-btn");
+        const original = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
 
-        try {
-          const res = await registerUser(username, email, phone, password);
-          if (res.success) {
-            success.style.display = "block";
-            document.getElementById("signup-form").reset();
+        const res = await registerUser(username,email,phone,password);
 
-            // ✅ FIX: SIGN OUT after signup, so it doesn't jump to dashboard
-            await auth.signOut();
+        if (res.success) {
+          ok.textContent = res.message;
+          ok.style.display = "block";
+          document.getElementById("signup-form").reset();
 
-            setTimeout(() => {
-              document.getElementById("login-tab").click();
-              document.getElementById("login-username").value = email;
-              document.getElementById("login-password").focus();
-            }, 800);
-          } else {
-            err.textContent = res.message || "Registration failed";
-            err.style.display = "block";
-          }
-        } catch (ex) {
-          err.textContent = "Registration failed. Please try again.";
-          err.style.display = "block";
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = original;
-        }
-      });
-    }
-
-    function setupForgotPassword() {
-      const forgotLink = document.getElementById("forgot-password-link");
-      const forgotForm = document.getElementById("forgot-password-form");
-      const loginForm = document.getElementById("login-form");
-      const signupForm = document.getElementById("signup-form");
-      const loginTab = document.getElementById("login-tab");
-      const signupTab = document.getElementById("signup-tab");
-
-      forgotLink.addEventListener("click", (e) => {
-        e.preventDefault();
-        loginForm.style.display = "none";
-        signupForm.style.display = "none";
-        forgotForm.style.display = "block";
-        loginTab.classList.remove("active");
-        signupTab.classList.remove("active");
-      });
-
-      forgotForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = document.getElementById("forgot-email").value.trim();
-        const errorMessage = document.getElementById("forgot-error");
-        const successMessage = document.getElementById("forgot-success");
-        const otpContainer = document.getElementById("forgot-otp-container");
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-          errorMessage.textContent = "Please enter a valid email address";
-          errorMessage.style.display = "block";
-          successMessage.style.display = "none";
-          return;
-        }
-
-        errorMessage.style.display = "none";
-        successMessage.style.display = "block";
-        otpContainer.style.display = "block";
-        startOtpTimer();
-      });
-
-      document.getElementById("verify-otp-btn").addEventListener("click", () => {
-        const otpInputs = document.querySelectorAll("#forgot-otp-container .otp-input");
-        let otp = "";
-        otpInputs.forEach((i) => (otp += i.value));
-
-        if (otp.length === 6) {
-          showNotification("Password reset instructions have been sent to your email!");
-          document.getElementById("login-tab").click();
+          setTimeout(() => {
+            document.getElementById("login-tab").click();
+            document.getElementById("login-username").value = email;
+          }, 900);
         } else {
-          showNotification("Please enter the complete 6-digit OTP");
+          err.textContent = res.message;
+          err.style.display = "block";
         }
-      });
 
-      const otpInputs = document.querySelectorAll("#forgot-otp-container .otp-input");
-      otpInputs.forEach((input, index) => {
-        input.addEventListener("input", () => {
-          if (input.value.length === 1 && index < otpInputs.length - 1) otpInputs[index + 1].focus();
-        });
-
-        input.addEventListener("keydown", (e) => {
-          if (e.key === "Backspace" && input.value.length === 0 && index > 0) otpInputs[index - 1].focus();
-        });
+        btn.disabled = false;
+        btn.innerHTML = original;
       });
     }
 
-    function startOtpTimer() {
-      let timeLeft = 60;
-      const timerElement = document.getElementById("otp-timer");
-      const resendElement = document.getElementById("resend-otp");
-
-      resendElement.style.pointerEvents = "none";
-      resendElement.style.color = "#7f8c8d";
-
-      clearInterval(otpTimer);
-      otpTimer = setInterval(() => {
-        timeLeft--;
-        timerElement.textContent = timeLeft;
-
-        if (timeLeft <= 0) {
-          clearInterval(otpTimer);
-          resendElement.style.pointerEvents = "auto";
-          resendElement.style.color = "#667eea";
-          resendElement.innerHTML = translate("resendOTP") + ' <span style="color:#667eea;cursor:pointer;">Resend</span>';
-
-          const resendSpan = resendElement.querySelector("span");
-          resendSpan.addEventListener("click", () => startOtpTimer());
-        }
-      }, 1000);
-    }
-
-    function setupDashboardEventListeners() {
-      const prev = document.getElementById("prev-date");
-      const next = document.getElementById("next-date");
-
-      prev.addEventListener("click", () => {
+    function setupDashboardEvents() {
+      document.getElementById("prev-date").addEventListener("click", async () => {
         const d = new Date(currentDate);
         d.setDate(d.getDate() - 1);
         currentDate = d.toISOString().split("T")[0];
-        loadDashboardData();
+        await loadDashboardData();
       });
 
-      next.addEventListener("click", () => {
+      document.getElementById("next-date").addEventListener("click", async () => {
         const d = new Date(currentDate);
         d.setDate(d.getDate() + 1);
         const today = new Date().toISOString().split("T")[0];
         if (d.toISOString().split("T")[0] <= today) {
           currentDate = d.toISOString().split("T")[0];
-          loadDashboardData();
+          await loadDashboardData();
         }
       });
 
@@ -2533,8 +1844,7 @@
         registerSale("digital");
       });
 
-      const amountInput = document.getElementById("amount-input");
-      amountInput.addEventListener("keypress", (e) => {
+      document.getElementById("amount-input").addEventListener("keypress", (e) => {
         if (e.key === "Enter") {
           const active = document.querySelector(".payment-btn.active");
           const method = active?.getAttribute("data-method") || "cash";
@@ -2543,87 +1853,103 @@
       });
     }
 
-    function setupExportFunctionality() {
-      document.getElementById("download-csv").addEventListener("click", downloadCSV);
-      document.getElementById("download-pdf").addEventListener("click", downloadPDF);
-    }
+    function setupCommonEvents() {
+      document.querySelectorAll(".theme-toggle").forEach(btn => btn.addEventListener("click", toggleTheme));
 
-    function setupCommonEventListeners() {
-      document.querySelectorAll(".theme-toggle").forEach((btn) => btn.addEventListener("click", toggleTheme));
+      const theme = localStorage.getItem("vyapaarSaathiTheme") || "light";
+      document.body.classList.toggle("dark-mode", theme === "dark");
+      document.querySelectorAll(".theme-toggle i").forEach(icon => icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon");
+      updateThemeToggleText();
 
-      const savedTheme = localStorage.getItem("vyapaarSaathiTheme") || "light";
-      document.body.classList.toggle("dark-mode", savedTheme === "dark");
-      updateThemeToggle(savedTheme);
+      document.getElementById("hamburger-btn")?.addEventListener("click", toggleSidebar);
+      document.getElementById("sidebar-overlay")?.addEventListener("click", closeSidebar);
+      document.getElementById("sidebar-logout")?.addEventListener("click", handleLogout);
 
-      const hamburgerBtn = document.getElementById("hamburger-btn");
-      const overlay = document.getElementById("sidebar-overlay");
-
-      if (hamburgerBtn) hamburgerBtn.addEventListener("click", toggleSidebar);
-      if (overlay) overlay.addEventListener("click", closeSidebar);
-
-      document.getElementById("sidebar-logout").addEventListener("click", handleLogout);
-
-      const languageToggle = document.getElementById("sidebar-language-toggle");
-      languageToggle.addEventListener("click", (e) => {
+      document.getElementById("sidebar-language-toggle")?.addEventListener("click", (e) => {
         e.stopPropagation();
         toggleLanguageDropdown();
       });
 
-      document.addEventListener("click", () => closeLanguageDropdown());
+      document.addEventListener("click", closeLanguageDropdown);
+
+      // export
+      document.getElementById("download-csv").addEventListener("click", async () => {
+        salesData.sales = await loadSalesFromFirestore();
+        downloadCSV(salesData.sales, `vyapaarsaathi-all-${new Date().toISOString().split("T")[0]}.csv`);
+      });
+
+      document.getElementById("download-pdf").addEventListener("click", async () => {
+        salesData.sales = await loadSalesFromFirestore();
+        downloadPDF(salesData.sales, `vyapaarsaathi-all-${new Date().toISOString().split("T")[0]}.pdf`, "VYAPAAR-SAATHI - Sales Report (All)");
+      });
+
+      document.getElementById("download-monthly-csv").addEventListener("click", async () => {
+        salesData.sales = await loadSalesFromFirestore();
+        const monthly = getMonthlySales();
+        downloadCSV(monthly, `vyapaarsaathi-month-${new Date().toISOString().slice(0,7)}.csv`);
+      });
+
+      document.getElementById("download-monthly-pdf").addEventListener("click", async () => {
+        salesData.sales = await loadSalesFromFirestore();
+        const monthly = getMonthlySales();
+        downloadPDF(monthly, `vyapaarsaathi-month-${new Date().toISOString().slice(0,7)}.pdf`, "VYAPAAR-SAATHI - Monthly Report");
+      });
+
+      // Profit settings
+      document.getElementById("saveProfitConfig").addEventListener("click", saveProfitConfig);
+
+      // history tab switch
+      document.querySelectorAll(".history-tab[id^='tab-']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".history-tab[id^='tab-']").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          document.querySelectorAll(".history-content").forEach(c => c.classList.remove("active"));
+          const period = btn.getAttribute("data-period");
+          document.getElementById(period + "-content").classList.add("active");
+
+          loadSalesHistory();
+        });
+      });
     }
 
-    // ===== AUTH STATE =====
+    /* ==========================
+        AUTH STATE LISTENER
+    =========================== */
     auth.onAuthStateChanged(async (user) => {
       if (user) {
-        console.log("✅ Signed in:", user.uid);
+        // logged in -> dashboard
         showPage("dashboard");
+        await loadDashboardData();
       } else {
-        console.log("🚪 Signed out");
-        salesData = { sales: [], dailySummary: {} };
+        // signed out -> login
         showPage("login");
       }
     });
 
-    // ===== INIT =====
+    /* ==========================
+        START
+    =========================== */
     document.addEventListener("DOMContentLoaded", () => {
       setupLanguageDropdown();
       updateUIText();
 
       setupAuthTabs();
-      setupPasswordToggle();
+      setupPasswordToggles();
       setupLoginForm();
       setupSignupForm();
-      setupForgotPassword();
 
-      setupCommonEventListeners();
-      setupDashboardEventListeners();
-      setupExportFunctionality();
+      setupCommonEvents();
+      setupDashboardEvents();
 
+      fillProfitInputsFromStorage();
       updateDateDisplay();
 
-      // ✅ Load profit margin input
-      const pm = document.getElementById("profit-margin");
-      if (pm) pm.value = getProfitMargin();
-
-      // Tabs for sales history period switching
-      document.querySelectorAll(".history-tab[id^='tab-']").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".history-tab[id^='tab-']").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-
-          document.querySelectorAll(".history-content").forEach((c) => c.classList.remove("active"));
-          const period = btn.getAttribute("data-period");
-          document.getElementById(period + "-content").classList.add("active");
-          loadSalesHistory();
-        });
-      });
-
-      // Service worker
+      // service worker
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker
-          .register("./sw.js")
+        navigator.serviceWorker.register("./sw.js")
           .then(() => console.log("✅ Service Worker registered"))
-          .catch((err) => console.log("SW error:", err));
+          .catch((e) => console.log("SW error:", e));
       }
     });
   </script>
