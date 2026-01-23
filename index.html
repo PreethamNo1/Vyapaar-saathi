@@ -470,6 +470,8 @@
       justify-content: space-between;
       padding: 15px;
       border-bottom: 1px solid var(--border-color);
+      align-items: center;
+      gap: 10px;
     }
     .sale-item:last-child { border-bottom: none; }
 
@@ -626,6 +628,32 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
       font-weight: 500;
       max-width: 300px;
+    }
+
+    /* ✅ NEW: Actions for Edit/Delete */
+    .sale-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .action-btn{
+      border:none;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:0.9rem;
+    }
+
+    .edit-btn{
+      background:#f39c12;
+      color:white;
+    }
+
+    .delete-btn{
+      background:#e74c3c;
+      color:white;
     }
 
     @media (max-width: 768px) {
@@ -1079,6 +1107,14 @@
               <button class="history-tab" id="profit-month" onclick="loadProfitData('month')" data-i18n="thisMonth">This Month</button>
             </div>
 
+            <!-- ✅ NEW: Profit margin input -->
+            <div style="margin-bottom: 15px; display:flex; gap:10px;">
+              <input id="profit-margin" type="number" min="0" max="100"
+                placeholder="Profit % (example 30)"
+                style="flex:1; padding:12px; border-radius:10px; border:2px solid var(--border-color);" />
+              <button class="history-tab" onclick="saveProfitMargin()">Save</button>
+            </div>
+
             <div class="profit-stats" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
               <div class="stat-card" style="background: #d4edda; border-color: #c3e6cb;">
                 <div class="stat-label" data-i18n="profit">Profit</div>
@@ -1169,12 +1205,32 @@
     const CURRENT_USER_KEY = "currentVyapaarSaathiUser";
     const SALES_DATA_KEY = "vyapaarSaathiData";
     const LANGUAGE_KEY = "selectedLanguage";
+    const PROFIT_MARGIN_KEY = "vyapaar_profit_margin";
 
     // Global variables
     let salesData = { sales: [], dailySummary: {} };
     let currentDate = new Date().toISOString().split("T")[0];
     let otpTimer;
     let profitChart = null;
+
+    // ===== PROFIT MARGIN =====
+    function getProfitMargin() {
+      return parseFloat(localStorage.getItem(PROFIT_MARGIN_KEY) || "30");
+    }
+
+    function saveProfitMargin() {
+      const input = document.getElementById("profit-margin");
+      const val = parseFloat(input.value);
+
+      if (isNaN(val) || val < 0 || val > 100) {
+        showNotification("❌ Profit % must be 0-100");
+        return;
+      }
+
+      localStorage.setItem(PROFIT_MARGIN_KEY, String(val));
+      showNotification("✅ Profit margin saved");
+      loadProfitData("7days");
+    }
 
     // ===== LANGUAGE SUPPORT =====
     const translations = {
@@ -1408,10 +1464,6 @@
       },
     };
 
-    // keep your other languages as-is if needed
-    // (you pasted more: ta, ml, te... for brevity i left them out here,
-    // but code works fine even with fewer languages)
-
     const languages = [
       { code: "en", name: "English", flag: "🇺🇸" },
       { code: "hi", name: "Hindi", flag: "🇮🇳" },
@@ -1594,7 +1646,7 @@
       }
     }
 
-    // ===== AUTH / USERS (FIXED) =====
+    // ===== AUTH / USERS =====
     async function registerUser(username, email, phone, password) {
       try {
         const userCredential = await auth.createUserWithEmailAndPassword(email, password);
@@ -1634,18 +1686,20 @@
       }
     }
 
-    // ===== SALES (USER SAFE) =====
+    // ===== SALES =====
     async function saveSaleToFirebase(sale) {
       try {
         const user = auth.currentUser;
         if (!user) return;
 
-        await db.collection("sales").add({
+        const docRef = await db.collection("sales").add({
           ...sale,
           userId: user.uid,
           createdAt: new Date().toISOString(),
           firebaseTimestamp: firebase.firestore.FieldValue.serverTimestamp(),
         });
+
+        return docRef.id;
       } catch (error) {
         console.error("Error saving sale to Firebase:", error);
         saveToLocalStorage();
@@ -1667,7 +1721,7 @@
         snap.forEach((doc) => {
           const data = doc.data();
           sales.push({
-            id: data.id || Date.now(),
+            id: doc.id,
             ...data,
             date: data.date || (data.createdAt ? data.createdAt.split("T")[0] : currentDate),
           });
@@ -1713,17 +1767,21 @@
       }
 
       const sale = {
-        id: Date.now(),
         date: currentDate,
         amount,
         paymentMethod,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       };
 
-      salesData.sales.push(sale);
-      updateDailySummary(sale);
+      const firebaseId = await saveSaleToFirebase(sale);
 
-      await saveSaleToFirebase(sale);
+      // keep local view updated
+      salesData.sales.unshift({
+        id: firebaseId || String(Date.now()),
+        ...sale
+      });
+
+      recalculateDailySummary();
       saveToLocalStorage();
 
       await loadDashboardData();
@@ -1741,8 +1799,52 @@
       }
     }
 
+    // ✅ NEW: Delete Sale
+    async function deleteSale(saleFirebaseId) {
+      try {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        if (!confirm("Delete this sale?")) return;
+
+        await db.collection("sales").doc(saleFirebaseId).delete();
+        showNotification("✅ Sale deleted");
+        await loadDashboardData();
+      } catch (e) {
+        console.error("Delete sale error:", e);
+        showNotification("❌ Failed to delete sale");
+      }
+    }
+
+    // ✅ NEW: Edit Sale
+    async function editSale(saleFirebaseId, oldAmount) {
+      try {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const newAmountStr = prompt("Enter new amount:", String(oldAmount));
+        if (newAmountStr === null) return;
+
+        const newAmount = parseFloat(newAmountStr);
+        if (!newAmount || newAmount <= 0) {
+          showNotification("❌ Invalid amount");
+          return;
+        }
+
+        await db.collection("sales").doc(saleFirebaseId).update({
+          amount: newAmount,
+          updatedAt: new Date().toISOString(),
+        });
+
+        showNotification("✅ Sale updated");
+        await loadDashboardData();
+      } catch (e) {
+        console.error("Edit sale error:", e);
+        showNotification("❌ Failed to edit sale");
+      }
+    }
+
     async function loadDashboardData() {
-      // only sync from firebase when logged in
       const firebaseSales = await loadSalesFromFirebase();
       salesData.sales = firebaseSales;
       recalculateDailySummary();
@@ -1766,7 +1868,7 @@
 
       updateDateDisplay();
       loadDashboardRecentSales();
-      loadRecentSales(); // so recent page also stays updated
+      loadRecentSales();
     }
 
     function loadDashboardRecentSales() {
@@ -1775,7 +1877,6 @@
 
       const todaySales = salesData.sales
         .filter((s) => s.date === currentDate)
-        .sort((a, b) => (b.id || 0) - (a.id || 0))
         .slice(0, 3);
 
       if (todaySales.length === 0) {
@@ -1799,7 +1900,9 @@
             <div class="sale-time">${sale.timestamp || ""}</div>
           </div>
           <div class="sale-method ${sale.paymentMethod}">
-            ${sale.paymentMethod === "cash" ? '<i class="fas fa-money-bill-wave"></i>' : '<i class="fas fa-mobile-alt"></i>'}
+            ${sale.paymentMethod === "cash"
+              ? '<i class="fas fa-money-bill-wave"></i>'
+              : '<i class="fas fa-mobile-alt"></i>'}
             ${(sale.paymentMethod || "").charAt(0).toUpperCase() + (sale.paymentMethod || "").slice(1)}
           </div>
         `;
@@ -1812,8 +1915,7 @@
       if (!list) return;
 
       const todaySales = salesData.sales
-        .filter((s) => s.date === currentDate)
-        .sort((a, b) => (b.id || 0) - (a.id || 0));
+        .filter((s) => s.date === currentDate);
 
       if (todaySales.length === 0) {
         list.innerHTML = `
@@ -1830,14 +1932,29 @@
       todaySales.forEach((sale) => {
         const item = document.createElement("div");
         item.className = "sale-item";
+
         item.innerHTML = `
           <div>
             <div class="sale-amount">₹${Number(sale.amount).toFixed(2)}</div>
             <div class="sale-time">${sale.timestamp || ""}</div>
           </div>
-          <div class="sale-method ${sale.paymentMethod}">
-            ${sale.paymentMethod === "cash" ? '<i class="fas fa-money-bill-wave"></i>' : '<i class="fas fa-mobile-alt"></i>'}
-            ${(sale.paymentMethod || "").charAt(0).toUpperCase() + (sale.paymentMethod || "").slice(1)}
+
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div class="sale-method ${sale.paymentMethod}">
+              ${sale.paymentMethod === "cash"
+                ? '<i class="fas fa-money-bill-wave"></i>'
+                : '<i class="fas fa-mobile-alt"></i>'}
+              ${(sale.paymentMethod || "").charAt(0).toUpperCase() + (sale.paymentMethod || "").slice(1)}
+            </div>
+
+            <div class="sale-actions">
+              <button class="action-btn edit-btn" onclick="editSale('${sale.id}', ${sale.amount})">
+                <i class="fas fa-pen"></i>
+              </button>
+              <button class="action-btn delete-btn" onclick="deleteSale('${sale.id}')">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
           </div>
         `;
         list.appendChild(item);
@@ -1866,41 +1983,69 @@
       showNotification(translate("exportSuccess"));
     }
 
+    // ✅ UPDATED: Monthly PDF report
     function downloadPDF() {
       try {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
 
-        doc.setFontSize(14);
-        doc.text("VYAPAAR-SAATHI - Sales Report", 14, 15);
+        const now = new Date();
+        const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+        const monthStartStr = monthStart.toISOString().split("T")[0];
+        const todayStr = now.toISOString().split("T")[0];
 
-        let y = 25;
+        const monthSales = salesData.sales.filter(
+          (s) => s.date >= monthStartStr && s.date <= todayStr
+        );
+
+        let total = 0;
+        let cash = 0;
+        let digital = 0;
+
+        monthSales.forEach((s) => {
+          total += Number(s.amount || 0);
+          if (s.paymentMethod === "cash") cash += Number(s.amount || 0);
+          else digital += Number(s.amount || 0);
+        });
+
+        doc.setFontSize(16);
+        doc.text("VYAPAAR-SAATHI - Monthly Report", 14, 15);
+
+        doc.setFontSize(11);
+        doc.text(`Month: ${now.toLocaleString("en-IN", { month: "long", year: "numeric" })}`, 14, 25);
+
+        doc.text(`Total Sales: ₹${total.toFixed(2)}`, 14, 35);
+        doc.text(`Cash: ₹${cash.toFixed(2)}`, 14, 42);
+        doc.text(`Digital: ₹${digital.toFixed(2)}`, 14, 49);
+        doc.text(`Transactions: ${monthSales.length}`, 14, 56);
+
+        let y = 70;
         doc.setFontSize(10);
         doc.text("Date", 14, y);
         doc.text("Time", 50, y);
         doc.text("Amount", 90, y);
         doc.text("Method", 140, y);
-
         y += 8;
 
-        salesData.sales.slice(0, 40).forEach((sale) => {
+        monthSales.slice(0, 60).forEach((sale) => {
           const d = new Date(sale.date).toLocaleDateString("en-IN");
           doc.text(String(d), 14, y);
           doc.text(String(sale.timestamp || ""), 50, y);
           doc.text("₹" + Number(sale.amount).toFixed(2), 90, y);
           doc.text(String(sale.paymentMethod || ""), 140, y);
           y += 7;
+
           if (y > 280) {
             doc.addPage();
             y = 20;
           }
         });
 
-        doc.save(`vyapaarsaathi-report-${new Date().toISOString().split("T")[0]}.pdf`);
-        showNotification(translate("exportSuccess"));
+        doc.save(`vyapaarsaathi-monthly-report-${todayStr}.pdf`);
+        showNotification("✅ Monthly PDF downloaded");
       } catch (e) {
         console.error("PDF error:", e);
-        showNotification("PDF export failed");
+        showNotification("❌ PDF export failed");
       }
     }
 
@@ -1937,8 +2082,9 @@
           byDay[s.date].sales += Number(s.amount || 0);
         });
 
-        const profit = total * 0.7;
-        const loss = total * 0.3;
+        const margin = getProfitMargin();
+        const profit = total * (margin / 100);
+        const loss = total - profit;
 
         document.getElementById("profit-amount").textContent = "₹" + profit.toFixed(2);
         document.getElementById("loss-amount").textContent = "₹" + loss.toFixed(2);
@@ -1961,8 +2107,9 @@
       if (!canvas) return;
 
       const dates = Object.keys(byDay).sort();
-      const profits = dates.map((d) => byDay[d].sales * 0.7);
-      const losses = dates.map((d) => byDay[d].sales * 0.3);
+      const margin = getProfitMargin();
+      const profits = dates.map((d) => byDay[d].sales * (margin / 100));
+      const losses = dates.map((d) => byDay[d].sales - (byDay[d].sales * (margin / 100)));
 
       if (profitChart) profitChart.destroy();
 
@@ -1990,7 +2137,7 @@
       });
     }
 
-    // ===== SALES HISTORY (simple) =====
+    // ===== SALES HISTORY =====
     function loadSalesHistory() {
       const periods = [
         { key: "7days", days: 7, totalEl: "7days-total", avgEl: "7days-avg", listEl: "7days-list" },
@@ -2243,10 +2390,14 @@
             success.style.display = "block";
             document.getElementById("signup-form").reset();
 
+            // ✅ FIX: SIGN OUT after signup, so it doesn't jump to dashboard
+            await auth.signOut();
+
             setTimeout(() => {
               document.getElementById("login-tab").click();
               document.getElementById("login-username").value = email;
-            }, 1200);
+              document.getElementById("login-password").focus();
+            }, 800);
           } else {
             err.textContent = res.message || "Registration failed";
             err.style.display = "block";
@@ -2449,6 +2600,10 @@
       setupExportFunctionality();
 
       updateDateDisplay();
+
+      // ✅ Load profit margin input
+      const pm = document.getElementById("profit-margin");
+      if (pm) pm.value = getProfitMargin();
 
       // Tabs for sales history period switching
       document.querySelectorAll(".history-tab[id^='tab-']").forEach((btn) => {
